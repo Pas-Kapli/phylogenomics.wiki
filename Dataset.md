@@ -7,7 +7,7 @@ There have been several attempts to unravel the relationships among the lacertid
 For our tutorial, we will use a subset of the most recent publication on the Lacertini relationships by [Garcia-Porta et al, 2019](https://www.nature.com/articles/s41467-019-11943-x). In this study, they performed RNA-seq and identified orthologous sequences based on a previously compiled set of markers across vertebrates. 
 
 <p align="center">
-  <img width="350" src="https://github.com/Pas-Kapli/phylogenomics/blob/9f007995c7283a619590b072804e05e919b790ec/lacertidae.png">
+  <img width="350" src="https://github.com/Pas-Kapli/phylogenomics/blob/main/lacertidae.png">
 </p>
 
 The total amount of loci was 6269 and the relevant phylogeny is shown in the Figure above in panel a. 
