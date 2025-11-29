@@ -73,11 +73,18 @@ raxml-ng --msa concatenated.fas --model concatenated.fas.partitions --prefix sca
 # IQtree and raxml-ng command for inferring under the unlinked br len model
 iqtree2 -s concatenated.fas -sp concatenated.fas.partitions -m GTR+G -pre iqtree-unlinked
 raxml-ng --msa concatenated.fas --model concatenated.fas.partitions --prefix unlinked --brlen unlinked
+
+mkdir bl-comparisons
+mv *raxml* iqtree-linked.* iqtree-unlinked.* iqtree-scaled.* bl-comparisons/
+cd  bl-comparisons
 ```
 
 Calculate the bootstrap support for the concatenated tree
 
 ```bash
+
+cd ../ 
+
 # IQtree command for running under the "GTR+G" model with spp and bootstrap (~25 minutes single thread)
 iqtree2 -s concatenated.fas -spp concatenated.fas.partitions -m GTR+G -pre iqtree-T5 -b 100
 
