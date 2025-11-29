@@ -86,25 +86,25 @@ You will now notice that the sequences are now aligned!
 
 In phylogenetics, we are interested in accurately reconstructing orthologous sequences and often aim to avoid misaligned areas that might assume false site homology that might affect phylogenetic inference. A common strategy is to filter ambiguously aligned regions. Filtering can be based on ad hoc criteria regarding alignment quality such as gappyness and sequence similarity or by retaining only the alignment positions that are robust to changes in alignment parameters. Reports on the impact of alignment trimming on the quality of downstream phylogenetic analysis vary (e.g., [Tan et al., 2015](https://academic.oup.com/sysbio/article/64/5/778/1685763), [Talavera and Castresana, 2007](https://academic.oup.com/sysbio/article/56/4/564/1682121)), and hence trimming using automated pipelines should be used cautiously.
 
-We will use a custom python script for a very mild trimming approach that aims to remove extremely divergent sequences (>40%) and loci with mostly missing data (>50%, individual sequences and entire alignments).
+We will use a custom Python script for a mild trimming approach that removes highly divergent sequences (average pairwise differences >40%) and filters out columns and alignments with excessive missing data (>50% missing in individual sites, columns, or entire alignments), keeping only alignments with at least 100 non-missing positions.
 
 Go to the "filtered_alignments" folder and download the `filtering.py`
 ```bash
 cd ../filtered_alignments
-wget https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/refs/heads/main/first-day/filtering.py
+wget https://github.com/Pas-Kapli/CoME-Tutorials/raw/refs/heads/main/tutorial1/filtering.py
 chmod +x filtering.py
 ```
 
 For filtering a single alignment:
 ```bash
-./filtering.py ../alignments/locus_10.fasta.mafft test.fasta.filtered --diff_threshold 0.4 --missing_threshold 0.5 --alignment_missing_threshold 0.5
+./filtering.py ../alignments/locus_10.fasta.mafft test.fasta.filtered --diff_threshold 0.4 --missing_threshold 0.5 --alignment_missing_threshold 0.5 --column_missing_threshold 0.5 --format fasta --min_alignment_length 100
 
 rm test.fasta.filtered
 ```
 
 For filtering all of the alignments with a `for loop`:
 ```bash
-for i in ../alignments/*mafft; do ./filtering.py $i $(basename "$i").filtered --diff_threshold 0.4 --missing_threshold 0.5 --alignment_missing_threshold 0.5; done
+for i in ../alignments/*mafft; do ./filtering.py $i $(basename "$i").filtered --diff_threshold 0.4 --missing_threshold 0.5 --alignment_missing_threshold 0.5 --column_missing_threshold 0.5 --format fasta --min_alignment_length 100; done
 
 mv filtering.py ../
 ```
