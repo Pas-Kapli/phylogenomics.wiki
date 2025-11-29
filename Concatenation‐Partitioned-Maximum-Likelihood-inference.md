@@ -65,6 +65,7 @@ iqtree2 -s concatenated.fas -spp concatenated.fas.partitions -m GTR+G -pre iqtre
 # Or download the resulting files: 
 wget https://github.com/Pas-Kapli/phylogenomics/raw/refs/heads/main/first-day/concat-iqtree-gtr.tar.gz
 tar -xvzf concat-iqtree-gtr.tar.gz
+rm concat-iqtree-gtr.tar.gz
 
 # IQtree command for running under the best fitting model per partition 
 iqtree2 -s concatenated.fas -spp concatenated.fas.partitions -pre iqtree-T6 -b 100 -m TEST
