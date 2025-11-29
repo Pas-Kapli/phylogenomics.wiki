@@ -58,8 +58,27 @@ There are three common ways to estimate branch lengths (sometimes called branch 
 
 For closely related taxa it might make sense to use the `linked` option while for more divergent taxa the `proportional` and `unlinked` would be more sensible. The default option in `raxml-ng` is the `proportional` which works well in most cases and would be the most sensible choice for the example dataset.
 
+Let's calculate and compare the maximum likelihoods under the three branch length options using both iqtree2 and raxml-ng
+
 ```bash
-# IQtree command for running under the "GTR+G" model (~25 minutes single thread)
+
+# IQtree and raxml-ng command for inferring under the linked br len model
+iqtree2 -s concatenated.fas -p concatenated.fas.partitions -m GTR+G -pre iqtree-linked
+raxml-ng --msa concatenated.fas --model concatenated.fas.partitions --prefix linked --brlen linked
+
+# IQtree and raxml-ng command for inferring under the scaled br len model
+iqtree2 -s concatenated.fas -spp concatenated.fas.partitions -m GTR+G -pre iqtree-scaled
+raxml-ng --msa concatenated.fas --model concatenated.fas.partitions --prefix scaled --brlen scaled
+
+# IQtree and raxml-ng command for inferring under the unlinked br len model
+iqtree2 -s concatenated.fas -sp concatenated.fas.partitions -m GTR+G -pre iqtree-unlinked
+raxml-ng --msa concatenated.fas --model concatenated.fas.partitions --prefix unlinked --brlen unlinked
+```
+
+Calculate the bootstrap support for the concatenated tree
+
+```bash
+# IQtree command for running under the "GTR+G" model with spp and bootstrap (~25 minutes single thread)
 iqtree2 -s concatenated.fas -spp concatenated.fas.partitions -m GTR+G -pre iqtree-T5 -b 100
 
 # Or download the resulting files: 
