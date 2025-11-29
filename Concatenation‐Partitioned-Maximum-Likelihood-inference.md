@@ -73,9 +73,10 @@ iqtree2 -s concatenated.fas -spp concatenated.fas.partitions -pre iqtree-T6 -b 1
 # Or download the resulting files: 
 wget https://github.com/Pas-Kapli/phylogenomics/raw/refs/heads/main/first-day/concat-iqtree-model-sel.tar.gz
 tar -xvzf concat-iqtree-model-sel.tar.gz
+rm concat-iqtree-model-sel.tar.gz
 
 # RAxML-ng command:
-raxml-ng --all --msa concatenated.fas --model concatenated.fas.partitions --bs-trees 100 --brlen scaled --prefix T5
+# raxml-ng --all --msa concatenated.fas --model concatenated.fas.partitions --bs-trees 100 --brlen scaled --prefix T5
 ```
 
 **Q: Check the average bootstrap support, did it improve compared to the individual gene-trees?**
@@ -85,9 +86,9 @@ raxml-ng --all --msa concatenated.fas --model concatenated.fas.partitions --bs-t
 
 ```bash
 #Download the published tree:
-cd ../phylo
 wget https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/first-day/figa-topology.tre
 iqtree2 -rf figa-topology.tre concat-iqtree-gtr/iqtree-T5.treefile
+cat concat-iqtree-gtr/iqtree-T5.treefile.rfdist
 ```
 
 ## Gene concordance factor (gCF)
@@ -100,6 +101,7 @@ cd concordance
 cat ../../phylo/all-GTR/*treefile > gene_trees-gtr.nwk
 iqtree2 -t ../concat-iqtree-gtr/iqtree-T5.contree --gcf gene_trees-gtr.nwk --prefix concord
 ```
+Open the the concord.cf.tree file with seaview or figtree and observe the comparison among gene-tree and bootstrap support across the concatenated topology.
 
 [Dataset](https://github.com/Pas-Kapli/phylogenomics/wiki/Dataset) | [Alignment](https://github.com/Pas-Kapli/phylogenomics/wiki/Alignment) | [Gene-Tree ML Inference](https://github.com/Pas-Kapli/phylogenomics/wiki/Maximum-Likelihood-Gene-Tree-Inference) | [Concatenation ML Inference](https://github.com/Pas-Kapli/phylogenomics/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference)
 
