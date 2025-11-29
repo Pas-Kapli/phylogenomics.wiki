@@ -67,6 +67,7 @@ mv *mafft ../alignments
 cd ../alignments
 
 # Download the alignments if you prefer:
+# cd ../alignments
 # wget -cO - https://github.com/Pas-Kapli/phylogenomics/raw/main/first-day/alignments.tar.gz?raw=true > alignments.tar.gz
 # tar -xvzf alignments.tar.gz
 # rm alignments.tar.gz
