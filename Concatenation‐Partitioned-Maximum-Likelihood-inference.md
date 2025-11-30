@@ -41,31 +41,38 @@ sed "s/DNA,/GTR+G4m+FO,/g" concatenated.fas.partitions > concatenated.fas.partit
 
 There are three common ways to estimate branch lengths (sometimes called branch linkage modes):
     
-**linked `-q`**: all partitions share a common set of (global) branch lengths. This is the simplest model with the fewest parameters (#branches). However, it is often considered too unrealistic, since it is known that genes (or genome regions) evolve at different speeds.
+**linked `-q`**: all partitions share a common set of (global) branch lengths. This is the simplest model with the fewest parameters. However, it is often considered too unrealistic, since it is known that genes (or genome regions) evolve at different speeds.
 
 <p align="center">
   <img width="350" src="https://github.com/Pas-Kapli/phylogenomics/blob/main/figs/linked.png">
 </p>
 
-**scaled (proportional) `-spp`**: a global set of branch lengths is estimated like in linked mode, but each partition has an individual scaling factor; per-partition branch lengths are obtained by multiplying the global branch lengths with these individual scalers. This approach is a compromise that allows to model distinct evolutionary rates across partitions while introducing only a moderate number of free parameters (#branches + #partitions).
+**scaled (proportional) `-spp`**: a global set of branch lengths is estimated like in linked mode, but each partition has an individual scaling factor; per-partition branch lengths are obtained by multiplying the global branch lengths with these individual scalers. This approach is a compromise that allows to model distinct evolutionary rates across partitions while introducing only a moderate number of free parameters.
 
 
 <p align="center">
   <img width="350" src="https://github.com/Pas-Kapli/phylogenomics/blob/main/figs/proportional.png">
 </p>
 
-**unlinked `-sp`**: each partition has its own, independent set of branch lengths. This model allows for the highest flexibility, but it also introduces a huge number of free parameters (#branches * #partitions), which makes it prone to overfitting.
+**unlinked `-sp`**: each partition has its own, independent set of branch lengths. This model allows for the highest flexibility, but it also introduces a huge number of free parameters, which makes it prone to overfitting.
 
 <p align="center">
   <img width="350" src="https://github.com/Pas-Kapli/phylogenomics/blob/main/figs/unlinked.png">
 </p>
 
-For closely related taxa it might make sense to use the `linked` option while for more divergent taxa the `proportional` and `unlinked` would be more sensible. The default option in `raxml-ng` is the `proportional` which works well in most cases and would be the most sensible choice for the example dataset.
+For closely related taxa it might make sense to use the `linked` option while for more divergent taxa the `scaled` and `unlinked` would be more sensible. The default option in `raxml-ng` is the `scaled` which works well in most cases and would be the most sensible choice for the example dataset.
 
-Let's calculate and compare the maximum likelihoods under the three branch length options using both iqtree2 and raxml-ng
+### Exercise
+
+In this exercise we will:
+1. Calculate the ML under the three branch length options and the GTR+G models
+2. Calculate the number of free parameters in each case
+3. Compare across models to identify the best 
+4. Compare across methods (raxml and iqtree) to determine whether the results are consistent
+
+#### 1. Maximum Likelihood under different branch length estimation options
 
 ```bash
-
 # IQtree and raxml-ng command for inferring under the linked br len model
 iqtree2 -s concatenated.fas -q concatenated.fas.partitions -m GTR+G+FO -pre iqtree-linked
 raxml-ng --msa concatenated.fas --model concatenated.fas.partitions.raxml --prefix linked --brlen linked
@@ -87,6 +94,7 @@ grep -A 3 "Log-likelihood" *iqtree
 grep -A 3 "Final LogLikelihood" *.raxml.log
 
 ```
+#### 2.
 
 Calculate the bootstrap support for the concatenated tree
 
