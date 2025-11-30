@@ -66,9 +66,9 @@ For closely related taxa it might make sense to use the `linked` option while fo
 
 In this exercise we will:
 1. Calculate the ML under the three branch length options and the GTR+G models
-2. Calculate the number of free parameters in each case
-3. Compare across models to identify the best 
-4. Compare across methods (raxml and iqtree) to determine whether the results are consistent
+2. Compare likelihoods, number of free parameters, and AICs across methods (raxml and iqtree) to determine whether the results are consistent
+3. Calculate the number of free parameters in each case
+4. Compare AICs across models to identify the best 
 
 #### 1. Maximum Likelihood under different branch length estimation options
 
@@ -88,15 +88,38 @@ raxml-ng --msa concatenated.fas --model concatenated.fas.partitions.raxml --pref
 mkdir bl-comparisons
 mv *raxml* iqtree-linked.* iqtree-unlinked.* iqtree-scaled.* bl-comparisons/
 cd  bl-comparisons
-
-# Compare the models and tools by looking at this information:
-grep -A 3 "Log-likelihood" *iqtree
-grep -A 3 "Final LogLikelihood" *.raxml.log
-
 ```
-#### 2.
 
-Calculate the bootstrap support for the concatenated tree
+#### 2. Likelihoods, AICs, and free parameters from log files
+
+```bash
+# Retrieve the information for the iqtree files:
+grep -A 3 "Log-likelihood" *iqtree
+
+# Retrieve the information for the raxml files:
+grep -A 3 "Final LogLikelihood" *.raxml.log
+```
+**Q. Do the results look consistent?**
+
+
+#### 3. Calculate manually the number of free parameters for each branch length option
+
+**Hints:** 
+1. A tree of *n* tips has 2*n*-3 branches. We have n=20 tips.
+2. We have L=50 loci and each is fit to a GTR+G substitution model. GTR+G has six exchangeability rates, four frequencies and one alpha parameter (not all of these are free parameters).
+3. We have three models for branch lengths, a) *linked* has only one set of branch lengths across loci, b) *scaled* is the same as (a) but has a scaler per locus (not all are free parameters), c)*unlinked* each locus has each own set of branch lengths.
+
+**Q. Do the calculated number of free parameters match the ones reported in the log files?**
+
+
+#### 4. Compare AICs across models
+
+**Q1. Based on the calculated AIC scores find the best fitting model?**
+**Q2. Is it the same in the two software?**
+
+
+
+## Calculate the bootstrap support for the concatenated tree
 
 ```bash
 
