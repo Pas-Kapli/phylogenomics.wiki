@@ -32,12 +32,16 @@ DNA, locus_20.fasta.mafft.filter = 10888-12333
 ...
 ```
 
+Convert the partition file to raxml-ng compatible - we will need it later!
+```bash
+sed "s/DNA,/GTR+G4m+FO,/g" concatenated.fas.partitions > concatenated.fas.partitions.raxml
+```
 ## ML inference of concatenated alignment
 
 
 There are three common ways to estimate branch lengths (sometimes called branch linkage modes):
     
-**linked `-p`**: all partitions share a common set of (global) branch lengths. This is the simplest model with the fewest parameters (#branches). However, it is often considered too unrealistic, since it is known that genes (or genome regions) evolve at different speeds.
+**linked `-q`**: all partitions share a common set of (global) branch lengths. This is the simplest model with the fewest parameters (#branches). However, it is often considered too unrealistic, since it is known that genes (or genome regions) evolve at different speeds.
 
 <p align="center">
   <img width="350" src="https://github.com/Pas-Kapli/phylogenomics/blob/main/figs/linked.png">
@@ -63,20 +67,25 @@ Let's calculate and compare the maximum likelihoods under the three branch lengt
 ```bash
 
 # IQtree and raxml-ng command for inferring under the linked br len model
-iqtree2 -s concatenated.fas -p concatenated.fas.partitions -m GTR+G -pre iqtree-linked
-raxml-ng --msa concatenated.fas --model concatenated.fas.partitions --prefix linked --brlen linked
+iqtree2 -s concatenated.fas -q concatenated.fas.partitions -m GTR+G+FO -pre iqtree-linked
+raxml-ng --msa concatenated.fas --model concatenated.fas.partitions.raxml --prefix linked --brlen linked
 
 # IQtree and raxml-ng command for inferring under the scaled br len model
-iqtree2 -s concatenated.fas -spp concatenated.fas.partitions -m GTR+G -pre iqtree-scaled
-raxml-ng --msa concatenated.fas --model concatenated.fas.partitions --prefix scaled --brlen scaled
+iqtree2 -s concatenated.fas -spp concatenated.fas.partitions -m GTR+G+FO -pre iqtree-scaled
+raxml-ng --msa concatenated.fas --model concatenated.fas.partitions.raxml --prefix scaled --brlen scaled
 
 # IQtree and raxml-ng command for inferring under the unlinked br len model
-iqtree2 -s concatenated.fas -sp concatenated.fas.partitions -m GTR+G -pre iqtree-unlinked
-raxml-ng --msa concatenated.fas --model concatenated.fas.partitions --prefix unlinked --brlen unlinked
+iqtree2 -s concatenated.fas -sp concatenated.fas.partitions -m GTR+G+FO -pre iqtree-unlinked
+raxml-ng --msa concatenated.fas --model concatenated.fas.partitions.raxml --prefix unlinked --brlen unlinked
 
 mkdir bl-comparisons
 mv *raxml* iqtree-linked.* iqtree-unlinked.* iqtree-scaled.* bl-comparisons/
 cd  bl-comparisons
+
+# Compare the models and tools by looking at this information:
+grep -A 3 "Log-likelihood" *iqtree
+grep -A 3 "Final LogLikelihood" *.raxml.log
+
 ```
 
 Calculate the bootstrap support for the concatenated tree
