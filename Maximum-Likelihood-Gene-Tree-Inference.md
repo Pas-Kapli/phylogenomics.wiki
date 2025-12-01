@@ -96,7 +96,7 @@ We will perform a comparison among pairs of trees estimated for each locus using
 cd ..
 mkdir compare-gene-trees
 cd compare-gene-trees
-ls ../../filtered_alignments/*filtered | cut -f4 -d'/' > alig-names.txt
+ls ../filtered_alignments/*filtered | cut -f4 -d'/' > alig-names.txt
 head alig-names.txt
 locus_10.fasta.mafft.filtered
 locus_11.fasta.mafft.filtered
