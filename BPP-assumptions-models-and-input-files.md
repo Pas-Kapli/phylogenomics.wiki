@@ -22,7 +22,7 @@ By default BPP assumes the Jukes-Cantor mutation/substitution model with a const
 
 Below is a simple model of MSC depicting a species tree of three species with a gene tree of six sequences evolving inside it. The model consists of seven parameters: two <b><i>&tau;</i></b>s (**species divergence times**), and five <b><i>&theta;</i></b>s (**population size parameters**).
 
-<img src="https://raw.githubusercontent.com/bpp/bpp-tutorial/master/figs/SpeciesTreeGeneTree.png" alt="drawing" width="480"/>
+<img src="https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/master/figs/SpeciesTreeGeneTree.png" alt="drawing" width="480"/>
 
 A population size parameter <i>&theta;=4N&mu;</i> is the **average proportion of different sites between two sequences sampled at random** from the population. *N* is the effective population size and &mu; is the mutation rate per site per generation.
 
