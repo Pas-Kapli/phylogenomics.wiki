@@ -578,11 +578,11 @@ theta:11  0.011514  0.005206  0.003476  0.023462  0.002345  0.021522  0.492198  
 
 ## Convergence
 
-Try completing 4 runs and analyze convergence. A helpful tool is [Tracer](https://github.com/beast-dev/tracer), but BPP provides some helpful summary statistics too. Here, we provide a python script ([scatter-params.py](https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/scripts/scatter-params.py)) to help plot posterior means and 95% CI for theta and tau parameters. If we are satisfied, we can use one MCMC analysis from BPP or combine them to report parameter estimates. The plotting script can be executed from the command line with
+Try completing 4 runs and analyze convergence. A helpful tool is [Tracer](https://github.com/beast-dev/tracer), but BPP provides some helpful summary statistics too. Here, we provide a python script ([scatter-params.py](https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/third-day/scripts/scatter-params.py)) to help plot posterior means and 95% CI for theta and tau parameters. If we are satisfied, we can use one MCMC analysis from BPP or combine them to report parameter estimates. The plotting script can be executed from the command line with
 
 ```bash
 # download script
-wget https://raw.githubusercontent.com/bpp/bpp-tutorial-geneflow/main/third-day/scripts/scatter-params.py
+wget https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/third-day/scripts/scatter-params.py
 
 # add execute permission
 chmod +x scatter-params.py
@@ -598,11 +598,11 @@ python3 scatter-params.py mcmc1.txt mcmc2.txt
 
 The script will produce scatter plots that visualise the posterior means and 95\% CI for parameters &tau; and &theta;
 
-![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/third-day/fig/posterior-short.png)
+![](https://github.com/Pas-Kapli/phylogenomics/blob/main/third-day/fig/posterior-short.png)
 
 The below plot shows a longer run
 
-![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/third-day/fig/posterior.png)
+![](https://github.com/Pas-Kapli/phylogenomics/blob/main/third-day/fig/posterior.png)
 
 
 ## Sample result files
