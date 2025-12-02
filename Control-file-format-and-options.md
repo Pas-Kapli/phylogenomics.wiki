@@ -157,7 +157,7 @@ Inverse-Gamma is used by default if the distribution is not specified (e.g. thet
 
 In our demo, we use a diffuse prior by setting the shape $a=2$, and we adjust the rate parameter ($b$) to reflect the mean ($a/b$).
 
-![](https://github.com/Pas-Kapli/phylogenomics/blob/main/figs/plot-prior.png)
+![](https://github.com/bpp/bpp-tutorial-geneflow/blob/main/figs/plot-prior.png)
 
 You can use for example R to visualize the distributions and to calculate the 95% prior interval:
 
