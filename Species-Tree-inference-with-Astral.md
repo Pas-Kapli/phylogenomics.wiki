@@ -83,6 +83,9 @@ They are sensible only for internal branches and those terminal branches that co
 ### Support values
 Branch support values measure the support for a quadripartition (the four clusters around a branch) and not the bipartition, as is commonly done.
 
+A plethora of re-implementations of the original Astral approach have been recently published in the [ASTER package](https://academic.oup.com/mbe/article/42/8/msaf172/8203509?login=false)
+
+
 **Q: is your Astral tree compatible with the tree [here](https://github.com/Pas-Kapli/phylogenomics/wiki/Species-tree-inference-(Baobab-dataset)#dataset)**
 
 
