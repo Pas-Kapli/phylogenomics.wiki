@@ -150,7 +150,7 @@ For each A01 run, BPP will create the following files:
 
 where `JOBNAME` is the label provided in the `jobname` control file option.
 
-### Synchronization point: Make sure everybody reached this stage
+### :zzz: Synchronization point: Make sure everybody reached this stage
 ***
 
 
