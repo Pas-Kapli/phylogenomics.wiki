@@ -659,6 +659,12 @@ Species tree network with taus and thetas:
 
 ![](https://github.com/Pas-Kapli/phylogenomics/blob/main/figs/baobab-msci-final.png)
 
+If you prefer to see the full parameter labels instead of numeric indices, you can use the `--keep-labels` option either when running BPP or when summarizing existing results. You can re-summarize a previous analysis (without re-running the inference) using the `--summary` option:
+
+```bash
+bpp --keep-labels --summary baobab.A00.msci.ctl
+```
+
 ## Convergence
 
 Try completing 2 runs and analyze convergence. A helpful tool is [Tracer](https://github.com/beast-dev/tracer), but BPP provides some helpful summary statistics too. Here, we provide a python script ([scatter-params.py](https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/scripts/scatter-params.py)) to help plot posteriors for theta and tau parameters. If we are satisfied, we can use one MCMC analysis from BPP or combine them to report parameter estimates. The plotting script can be executed from the command line with
