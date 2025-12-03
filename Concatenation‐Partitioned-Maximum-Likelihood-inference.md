@@ -115,6 +115,7 @@ grep -A 3 "Final LogLikelihood" *.raxml.log
 #### 4. Compare AICs across models
 
 **Q1. Based on the calculated AIC scores find the best fitting model?**
+
 **Q2. Is it the same in the two software?**
 
 
