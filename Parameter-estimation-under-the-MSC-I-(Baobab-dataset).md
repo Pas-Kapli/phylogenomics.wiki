@@ -680,13 +680,13 @@ chmod +x scatter-params.py
 ./scatter-params.py mcmc1.txt mcmc2.txt
 ```
 
-The script will produce three plots, one for thetas (`thetas.pdf`), one for taus (`taus.pdf`) and one for phis (`phis.pdf`).
+The script will produce three plots, one for thetas, one for taus and one for phis.
 
-![](https://github.com/Pas-Kapli/phylogenomics/blob/main/fourth-day/output/posterior-long.png)
+![](https://github.com/Pas-Kapli/phylogenomics/blob/main/fourth-day/output/posterior-short.png)
 
 The below plot shows a longer run
 
-![](https://github.com/Pas-Kapli/phylogenomics/blob/main/fourth-day/output/thetas-long.png)
+![](https://github.com/Pas-Kapli/phylogenomics/blob/main/fourth-day/output/posterior-long.png)
 
 
 ## Sample result files
