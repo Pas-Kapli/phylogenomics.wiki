@@ -27,7 +27,7 @@ The command operates by reading a text file that defines the model's specificati
 * A list of introgression events specified on the tree's edges.
 * Details regarding the presence of tau parameters at the source introgression node to differentiate among models.
 
-For more information, refer to the [--msci-create documentation](https://github.com/bpp/bpp/releases/download/v4.8.2/msci-create.pdf).
+For more information, refer to the [--msci-create documentation](https://github.com/bpp/bpp/releases/download/v4.8.6/msci-create.pdf).
 
 
 ```bash
