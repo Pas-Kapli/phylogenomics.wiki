@@ -575,6 +575,11 @@ theta:11  0.011514  0.005206  0.003476  0.023462  0.002345  0.021522  0.492198  
   </tr>
 </table>
 
+If you prefer to see the full parameter labels instead of numeric indices, you can use the `--keep-labels` option either when running BPP or when summarizing existing results. You can re-summarize a previous analysis (without re-running the inference) using the `--summary` option:
+
+```bash
+bpp --keep-labels --summary baobab.A00.ctl
+```
 
 ## Convergence
 
@@ -591,7 +596,7 @@ chmod +x scatter-params.py
 ./scatter-params.py mcmc1.txt mcmc2.txt
 ```
 
-**Note:** If you are using {ana,mini,''}conda or similar package managers and get an error when running the above command, then please run the script using:
+**Note:** If you are using {ana,mini}conda or similar package managers and get an error when running the above command, then please run the script using:
 ```bash
 python3 scatter-params.py mcmc1.txt mcmc2.txt
 ```
