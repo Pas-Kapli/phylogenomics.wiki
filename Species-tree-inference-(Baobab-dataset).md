@@ -423,6 +423,11 @@ Back to the BPP output. There are three columns:
 
 **Part (C) presents the majority-rule consensus tree** in newick format. This tree is constructed by amalgamating all splits with frequency exceeding 50%. This criterion ensures that only the most robust and well-supported splits contribute to the final consensus tree. However, in cases where the available data do not provide sufficient information, the majority-rule consensus tree might contain multifurcations, which indicate instances where the data lack the necessary detail to resolve the corresponding clades. For example, the first bipartition (010110) tells us that Agra, Amad, and Arub appeared in the same clade in all but one of the samples.
 
+```
+(C) Majority-rule consensus tree
+((Adig, (Agra, (Amad, Arub) #0.880001) #0.999990, Agre) #0.999990, Smic);
+```
+
 **Part (D) shows the best tree from the MCMC sample file** in newick format and its posterior probability from Part A. This tree is bifurcating as it comes from the sample file, and has support values on each inner node. The support value represents the frequency of the split (Part B) defined by its parental node.
 
 ## Sample result files
