@@ -596,10 +596,20 @@ chmod +x scatter-params.py
 ./scatter-params.py mcmc1.txt mcmc2.txt
 ```
 
-**Note:** If you are using {ana,mini}conda or similar package managers and get an error when running the above command, then please run the script using:
+**Note (running locally vs on AWS)**  
+
+- **On AWS:** run `scatter-params.py` as indicated above.  
+- **On your own computer:** if you are using (mini,ana)conda or a similar package manager and you get an error when running the above command, try calling the script explicitly with `python3`:
+
 ```bash
 python3 scatter-params.py mcmc1.txt mcmc2.txt
+
+# If missing packages are reported, you can install them with:
+# pip install pandas
+# pip install matplotlib
 ```
+You may need to install additional packages such as `pandas` and `matplotlib`, as shown in the example above.
+
 
 The script will produce scatter plots that visualise the posterior means and 95\% CI for parameters &tau; and &theta;
 
