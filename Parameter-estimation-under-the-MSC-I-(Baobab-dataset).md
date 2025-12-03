@@ -682,7 +682,7 @@ chmod +x scatter-params.py
 
 The script will produce three plots, one for thetas (`thetas.pdf`), one for taus (`taus.pdf`) and one for phis (`phis.pdf`).
 
-![](https://github.com/Pas-Kapli/phylogenomics/blob/main/fourth-day/output/thetas-short.png)
+![](https://github.com/Pas-Kapli/phylogenomics/blob/main/fourth-day/output/posterior-long.png)
 
 The below plot shows a longer run
 
