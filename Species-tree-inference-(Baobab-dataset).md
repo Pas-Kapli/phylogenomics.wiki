@@ -1,6 +1,6 @@
 ## Dataset
 
-For the purpose of this tutorial, our dataset is a subset of baobabs (*Adansonia*) from [Karimi et al. (2020)](https://academic.oup.com/sysbio/article/69/3/462/5613901). In the original study they targeted 380 nuclear loci via hybrid enrichment but for practical reasons we will use a subset of 50 loci.
+For the purpose of this tutorial, our dataset is a subset of baobabs (*Adansonia*) from [Karimi et al. (2020)](https://academic.oup.com/sysbio/article/69/3/462/5613901). In the original study they targeted 380 nuclear loci via hybrid enrichment but for practical reasons we will use a subset of 100 loci.
 
 <img src="https://github.com/Pas-Kapli/phylogenomics/blob/main/figs/Karimi2020-Fig2.png" width="900">
 
