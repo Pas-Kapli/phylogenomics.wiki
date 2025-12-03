@@ -430,6 +430,11 @@ Back to the BPP output. There are three columns:
 
 **Part (D) shows the best tree from the MCMC sample file** in newick format and its posterior probability from Part A. This tree is bifurcating as it comes from the sample file, and has support values on each inner node. The support value represents the frequency of the split (Part B) defined by its parental node.
 
+```
+(D) Best tree (or trees from the mastertree file) with support values
+(((Adig, (Agra, (Amad, Arub) #0.880001) #0.999990) #0.442086, Agre) #0.999990, Smic);   [P = 0.378786]
+```
+
 ## Sample result files
 
 Below are some results from our runs. 
