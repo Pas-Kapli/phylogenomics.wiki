@@ -391,10 +391,19 @@ The figure below illustrates the concept of bipartitions (or splits):
 
 
 Back to the BPP output. There are three columns:
-1. The number of times (frequency) the split appears in the MCMC sample. The frequency is computed by constructing bipartitions for each tree in the sample and tallying their occurences.
-2. The posterior probability of the split, calculated as the frequency over the number of samples in the MCMC file. It provides a measure of confidence in the observed split.
-3. The bipartition in bit-vector format. The bit-vector succinctly indicates the partition that each taxon falls into (either 0 or 1), following the order specified above the Part A output. In this case, the order is of taxa is: Adig, Agra, Agre, Amad, Arub, Smic.
-Below you can see the taxon-encoded bipartitions (taxa falling in partition 0 are on the left side of the bipartition).
+
+1. **Frequency of the split**  
+   The number of times a given split appears in the MCMC sample.  
+   BPP computes this by constructing bipartitions for each tree in the sample and tallying their occurrences.
+
+2. **Posterior probability of the split**  
+   The posterior probability is simply the frequency divided by the total number of trees (samples) in the MCMC file.  
+   This provides a Bayesian measure of support (confidence) for that split.
+
+3. **Bipartition in bit-vector format**  
+   The split is encoded as a bit-vector, where each position corresponds to a taxon and takes value 0 or 1 depending on which side of the bipartition the taxon falls.  
+   The order of taxa is specified above the Part A output.  
+   In this example, the taxon order is: `Adig, Agra, Agre, Amad, Arub, Smic`.
 
 | Frequency | Posterior probability | Bit-encoded bipartition |     Taxa encoded bipartition     |
 | :-------: | :-------------------: | :---------------------: | :------------------------------: |
