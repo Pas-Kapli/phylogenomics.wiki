@@ -25,6 +25,7 @@ Below is a simple model of MSC depicting a species tree of three species with a 
 <img src="https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/master/figs/SpeciesTreeGeneTree.png" alt="drawing" width="480"/>
 
 A population size parameter <i>&theta;=4N&mu;</i> is the **average proportion of different sites between two sequences sampled at random** from the population. *N* is the effective population size and &mu; is the mutation rate per site per generation.
+Divergence time parameter <i>&tau;</i> is the **average proportion of different sites between a present-day sequence and its own ancestor at the time of a given speciation event**.
 
 Both &tau; and &theta; are measured by the **expected number of substitutions per site**.
 
