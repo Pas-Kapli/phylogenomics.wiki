@@ -28,6 +28,7 @@ The command operates by reading a text file that defines the model's specificati
 * Details regarding the presence of tau parameters at the source introgression node to differentiate among models.
 
 For more information, refer to the [--msci-create documentation](https://github.com/bpp/bpp/releases/download/v4.8.6/msci-create.pdf).
+See also our slides [msci-newick.pdf](https://github.com/Pas-Kapli/phylogenomics/blob/main/fourth-day/msci-newick.pdf)
 
 
 ```bash
