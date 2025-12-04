@@ -343,7 +343,7 @@ Below is an example for comparing model 2 against model 1.
 ```bash
 cd ~/DAY-4/SD
 wget https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/bf/model2-large.tar.bz2
-tar xvjf model2-large.tar.gz
+tar xvjf model2-large.tar.bz2
 cd model2-large
 wget https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/scripts/savage-dickey.py
 chmod +x savage-dickey.py
