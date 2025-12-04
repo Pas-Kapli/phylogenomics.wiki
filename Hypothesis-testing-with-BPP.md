@@ -348,7 +348,8 @@ wget https://github.com/Pas-Kapli/phylogenomics/raw/main/fourth-day/bf/model2-la
 tar zxvf model2-large.tar.gz
 cd model2-large
 wget https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/scripts/savage-dickey.py
-./savage-dickey.py 0.01 "phi:14<-10:x<-w" 1 1 mcmc.model2.txt
+chmod +x savage-dickey.py
+./savage-dickey.py 0.01 "phi:14<-10:x<-w" 1 1 model2-large.mcmc.txt
 ```
 
 #### Next: [Parellelization and checkpointing](Parallelization-and-checkpointing)
