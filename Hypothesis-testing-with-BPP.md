@@ -329,12 +329,12 @@ Below is a table of completed long runs for the six models. You can use those to
 
 <table>
 <tr><td><b>Model</b></td></tr>
-<tr><td><a href="https://github.com/Pas-Kapli/phylogenomics/raw/main/fourth-day/bf/model1-large.tar.gz">model1-large.tar.gz</a></td></tr>
-<tr><td><a href="https://github.com/Pas-Kapli/phylogenomics/raw/main/fourth-day/bf/model2-large.tar.gz">model2-large.tar.gz</a></td></tr>
-<tr><td><a href="https://github.com/Pas-Kapli/phylogenomics/raw/main/fourth-day/bf/model3-large.tar.gz">model3-large.tar.gz</a></td></tr>
-<tr><td><a href="https://github.com/Pas-Kapli/phylogenomics/raw/main/fourth-day/bf/model4-large.tar.gz">model4-large.tar.gz</a></td></tr>
-<tr><td><a href="https://github.com/Pas-Kapli/phylogenomics/raw/main/fourth-day/bf/model5-large.tar.gz">model5-large.tar.gz</a></td></tr>
-<tr><td><a href="https://github.com/Pas-Kapli/phylogenomics/raw/main/fourth-day/bf/model6-large.tar.gz">model6-large.tar.gz</a></td></tr>
+<tr><td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/bf/model1-large.tar.bz2">model1-large.tar.gz</a></td></tr>
+<tr><td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/bf/model2-large.tar.bz2">model2-large.tar.gz</a></td></tr>
+<tr><td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/bf/model3-large.tar.bz2">model3-large.tar.gz</a></td></tr>
+<tr><td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/bf/model4-large.tar.bz2">model4-large.tar.gz</a></td></tr>
+<tr><td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/bf/model5-large.tar.bz2">model5-large.tar.gz</a></td></tr>
+<tr><td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/bf/model6-large.tar.bz2">model6-large.tar.gz</a></td></tr>
 </table>
 
 **Exercise:** Compare models 2 and 3 against model 1. Use the MCMC files from the above table and the [savage-dickey.py](https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/scripts/savage-dickey.py) script.
@@ -342,8 +342,8 @@ Below is a table of completed long runs for the six models. You can use those to
 Below is an example for comparing model 2 against model 1.
 ```bash
 cd ~/DAY-4/SD
-wget https://github.com/Pas-Kapli/phylogenomics/raw/main/fourth-day/bf/model2-large.tar.gz
-tar zxvf model2-large.tar.gz
+wget https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/bf/model2-large.tar.bz2
+tar xvjf model2-large.tar.gz
 cd model2-large
 wget https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/scripts/savage-dickey.py
 chmod +x savage-dickey.py
