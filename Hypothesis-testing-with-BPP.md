@@ -33,7 +33,7 @@ which becomes the prior if $\beta = 0$ or the posterior if $\beta=1$, so that di
 
 $$ \log f(X\ |\ M) = \int_0^1 {\cal E}_\beta \\{ \log f(X\ |\ M) \\} d\beta $$
 
-We use Gaussian quadrature to approximate the integral over $\beta$, using $n=8$ points in the Gauss-Legendre rule. The $\beta$ values are given as $\beta_i = \frac{1}{2}(x_i + 1)$, for $i=1,\ldots,n$, where $x_i$, with $-1 < x_i < 1$, are the Gauss-Legendre points. For each $\beta_i$, we run an MCMC algorithm to generate a sample from the power posterior distribution, and then calculate the average of $\log f(X | \theta)$ over the MCMC sample as an approximation to the expectation ${\cal E}_{\beta_k}\\{ \log f(X\ |\ \theta)\\}$. The integral is then approximated by
+We use Gaussian quadrature to approximate the integral over $\beta$, using $n=8$ integration points in the Gauss-Legendre rule. The $\beta$ values are given as $\beta_i = \frac{1}{2}(x_i + 1)$, for $i=1,\ldots,n$, where $x_i$, with $-1 < x_i < 1$, are the standard Gauss-Legendre points. For each $\beta_i$, we run an MCMC algorithm to generate a sample from the power posterior distribution, and then calculate the average of $\log f(X | \theta)$ over the MCMC sample as an approximation to the expectation ${\cal E}_{\beta_k}\\{ \log f(X\ |\ \theta)\\}$. The integral is then approximated by
 
 $$ \log f(X\ |\ M) \approx \frac{1}{2} \sum_{i=1}^n w_i \times {\cal E}_{\beta_i} \\{\log f(X\ |\ \theta)\\} $$
 
