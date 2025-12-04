@@ -44,29 +44,29 @@ We will use 8 steps here to expedite the process, but we will also examine some 
 
 Here, we will compare the following six models:
 
-![](https://github.com/Pas-Kapli/phylophysalia2023/blob/main/figs/adansonia-models.png)
+![](https://github.com/Pas-Kapli/phylogenomics/blob/main/figs/adansonia-models.png)
 
 <table>
   <tr>
     <td><b>Model</b></td><td><b>Description</b></td><td><b>Control file</b></td>
   </tr>
   <tr>
-    <td>1</td><td>The backbone species tree from Karimi et al. (2020)</td><td><a href="https://github.com/Pas-Kapli/phylophysalia2023/blob/main/fourth-day/adansonia/bayes-factors/model1.ctl">model1.ctl</a></td>
+    <td>1</td><td>The backbone species tree from Karimi et al. (2020)</td><td><a href="https://github.com/Pas-Kapli/phylogenomics/blob/main/fourth-day/adansonia/bayes-factors/model1.ctl">model1.ctl</a></td>
   </tr>
   <tr>
-    <td>2</td><td>Episodic introgression from <i>A. digitata</i> into <i>A. grandidierii</i></td></td><td><a href="https://github.com/Pas-Kapli/phylophysalia2023/blob/main/fourth-day/adansonia/bayes-factors/model2.ctl">model2.ctl</a></td>
+    <td>2</td><td>Episodic introgression from <i>A. digitata</i> into <i>A. grandidierii</i></td></td><td><a href="https://github.com/Pas-Kapli/phylogenomics/blob/main/fourth-day/adansonia/bayes-factors/model2.ctl">model2.ctl</a></td>
   </tr>
   <tr>
-    <td>3</td><td>Episodic introgression from <i>A. rubrostipa</i> into <i>A. madagascariensis</i></td></td><td><a href="https://github.com/Pas-Kapli/phylophysalia2023/blob/main/fourth-day/adansonia/bayes-factors/model3.ctl">model3.ctl</a></td>
+    <td>3</td><td>Episodic introgression from <i>A. rubrostipa</i> into <i>A. madagascariensis</i></td></td><td><a href="https://github.com/Pas-Kapli/phylogenomics/blob/main/fourth-day/adansonia/bayes-factors/model3.ctl">model3.ctl</a></td>
   </tr>
   <tr>
-    <td>4</td><td>Two episodic introgression events</td></td><td><a href="https://github.com/Pas-Kapli/phylophysalia2023/blob/main/fourth-day/adansonia/bayes-factors/model4.ctl">model4.ctl</a></td>
+    <td>4</td><td>Two episodic introgression events</td></td><td><a href="https://github.com/Pas-Kapli/phylogenomics/blob/main/fourth-day/adansonia/bayes-factors/model4.ctl">model4.ctl</a></td>
   </tr>
   <tr>
-    <td>5</td><td>Species tree we inferred on Day 3</td></td><td><a href="https://github.com/Pas-Kapli/phylophysalia2023/blob/main/fourth-day/adansonia/bayes-factors/model5.ctl">model5.ctl</a></td>
+    <td>5</td><td>Species tree we inferred on Day 3</td></td><td><a href="https://github.com/Pas-Kapli/phylogenomics/blob/main/fourth-day/adansonia/bayes-factors/model5.ctl">model5.ctl</a></td>
   </tr>
   <tr>
-    <td>6</td><td>An alternative hybridisation hypothesis</td></td><td><a href="https://github.com/Pas-Kapli/phylophysalia2023/blob/main/fourth-day/adansonia/bayes-factors/model6.ctl">model6.ctl</a></td>
+    <td>6</td><td>An alternative hybridisation hypothesis</td></td><td><a href="https://github.com/Pas-Kapli/phylogenomics/blob/main/fourth-day/adansonia/bayes-factors/model6.ctl">model6.ctl</a></td>
   </tr>
 </table>
 
@@ -74,15 +74,15 @@ Download the six control files to your folder:
 
 ```bash
 # you can download each file separately using wget
-wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/adansonia/bayes-factors/model1.ctl
-wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/adansonia/bayes-factors/model2.ctl
-wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/adansonia/bayes-factors/model3.ctl
-wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/adansonia/bayes-factors/model4.ctl
-wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/adansonia/bayes-factors/model5.ctl
-wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/adansonia/bayes-factors/model6.ctl
+wget https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/adansonia/bayes-factors/model1.ctl
+wget https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/adansonia/bayes-factors/model2.ctl
+wget https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/adansonia/bayes-factors/model3.ctl
+wget https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/adansonia/bayes-factors/model4.ctl
+wget https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/adansonia/bayes-factors/model5.ctl
+wget https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/adansonia/bayes-factors/model6.ctl
 
 # *OR* download all of them using one command (for loop)
-for i in {1..6}; do wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/adansonia/bayes-factors/model${i}.ctl; done
+for i in {1..6}; do wget https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/adansonia/bayes-factors/model${i}.ctl; done
 ```
 For each model we will generate the necessary folder structure and the control files for each of the $n=8$ points. The control files for each model are identical except one line that specifies the beta value for the power posterior. 
 To run our analyses, we will use the following folder structure:
@@ -148,7 +148,7 @@ mkdir -p DAY-4/BPP/bf/model{1..6}/{1..8}
 
 # download control files
 cd ~/DAY-4/BPP/bf
-for i in {1..6}; do cd model$i; wget https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/adansonia/bayes-factors/model${i}.ctl; cd ../; done
+for i in {1..6}; do cd model$i; wget https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/adansonia/bayes-factors/model${i}.ctl; cd ../; done
 
 # create control files with differnet beta values
 cd ~/DAY-4/BPP/bf
@@ -190,12 +190,12 @@ As we might not be able to finish all runs in time during the tutorial, the belo
 
 | Model |   8 output files   |
 | ----- | :----------------: |
-| 1     | [bf-small-out1.tar.gz](https://github.com/Pas-Kapli/phylophysalia2023/raw/main/fourth-day/bf/bf-small-out1.tar.gz) |
-| 2     | [bf-small-out2.tar.gz](https://github.com/Pas-Kapli/phylophysalia2023/raw/main/fourth-day/bf/bf-small-out2.tar.gz) |
-| 3     | [bf-small-out3.tar.gz](https://github.com/Pas-Kapli/phylophysalia2023/raw/main/fourth-day/bf/bf-small-out3.tar.gz) |
-| 4     | [bf-small-out4.tar.gz](https://github.com/Pas-Kapli/phylophysalia2023/raw/main/fourth-day/bf/bf-small-out4.tar.gz) |
-| 5     | [bf-small-out5.tar.gz](https://github.com/Pas-Kapli/phylophysalia2023/raw/main/fourth-day/bf/bf-small-out5.tar.gz) |
-| 6     | [bf-small-out6.tar.gz](https://github.com/Pas-Kapli/phylophysalia2023/raw/main/fourth-day/bf/bf-small-out6.tar.gz) |
+| 1     | [bf-small-out1.tar.gz](https://github.com/Pas-Kapli/phylogenomics/raw/main/fourth-day/bf/bf-small-out1.tar.gz) |
+| 2     | [bf-small-out2.tar.gz](https://github.com/Pas-Kapli/phylogenomics/raw/main/fourth-day/bf/bf-small-out2.tar.gz) |
+| 3     | [bf-small-out3.tar.gz](https://github.com/Pas-Kapli/phylogenomics/raw/main/fourth-day/bf/bf-small-out3.tar.gz) |
+| 4     | [bf-small-out4.tar.gz](https://github.com/Pas-Kapli/phylogenomics/raw/main/fourth-day/bf/bf-small-out4.tar.gz) |
+| 5     | [bf-small-out5.tar.gz](https://github.com/Pas-Kapli/phylogenomics/raw/main/fourth-day/bf/bf-small-out5.tar.gz) |
+| 6     | [bf-small-out6.tar.gz](https://github.com/Pas-Kapli/phylogenomics/raw/main/fourth-day/bf/bf-small-out6.tar.gz) |
 
 Once the `betaweights.csv` is complete, we can calculate the marginal log-likelihood for the model with the Equation:
 
@@ -229,22 +229,22 @@ $$ B_{36} = \log f(X \mid M_3) - \log f(X \mid M_6) $$
   <td>Model</td><td>Beta weights file</td>
 </tr>
 <tr>
-  <td><a href="https://liveuclac-my.sharepoint.com/:u:/g/personal/ucbtlou_ucl_ac_uk/EUZXs0vyDYxDvzmSCNvPSEYB0mv-kVaL9tTPazhDxnRBvA?e=zvTUxH">model-1.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/output/bf-betaweights/model-1/betaweights.csv">betaweights.csv</a></td>
+  <td><a href="https://liveuclac-my.sharepoint.com/:u:/g/personal/ucbtlou_ucl_ac_uk/EUZXs0vyDYxDvzmSCNvPSEYB0mv-kVaL9tTPazhDxnRBvA?e=zvTUxH">model-1.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/output/bf-betaweights/model-1/betaweights.csv">betaweights.csv</a></td>
 </tr>
 <tr>
-  <td><a href="https://liveuclac-my.sharepoint.com/:u:/g/personal/ucbtlou_ucl_ac_uk/EVf8V9bm8Z5AjQjat8U_ipcBSc0IJ8Zn-BMx82qVgxzWuA?e=8NgDqX">model-2.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/output/bf-betaweights/model-2/betaweights.csv">betaweights.csv</a></td>
+  <td><a href="https://liveuclac-my.sharepoint.com/:u:/g/personal/ucbtlou_ucl_ac_uk/EVf8V9bm8Z5AjQjat8U_ipcBSc0IJ8Zn-BMx82qVgxzWuA?e=8NgDqX">model-2.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/output/bf-betaweights/model-2/betaweights.csv">betaweights.csv</a></td>
 </tr>
 <tr>
-  <td><a href="https://liveuclac-my.sharepoint.com/:u:/g/personal/ucbtlou_ucl_ac_uk/Ef3JbJVSTLlMsmMqCEbBH3cBnPyUhoNVgMlENBIHE7aX5A?e=AEMWYT">model-3.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/output/bf-betaweights/model-3/betaweights.csv">betaweights.csv</a></td>
+  <td><a href="https://liveuclac-my.sharepoint.com/:u:/g/personal/ucbtlou_ucl_ac_uk/Ef3JbJVSTLlMsmMqCEbBH3cBnPyUhoNVgMlENBIHE7aX5A?e=AEMWYT">model-3.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/output/bf-betaweights/model-3/betaweights.csv">betaweights.csv</a></td>
 </tr>
 <tr>
-  <td><a href="https://liveuclac-my.sharepoint.com/:u:/g/personal/ucbtlou_ucl_ac_uk/EdbS7frmOXRPg8VPYX1vlGYBe54s8-2g4aHV-RpmsgVIxQ?e=EPBcrO">model-4.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/output/bf-betaweights/model-4/betaweights.csv">betaweights.csv</a></td>
+  <td><a href="https://liveuclac-my.sharepoint.com/:u:/g/personal/ucbtlou_ucl_ac_uk/EdbS7frmOXRPg8VPYX1vlGYBe54s8-2g4aHV-RpmsgVIxQ?e=EPBcrO">model-4.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/output/bf-betaweights/model-4/betaweights.csv">betaweights.csv</a></td>
 </tr>
 <tr>
-  <td><a href="https://liveuclac-my.sharepoint.com/:u:/g/personal/ucbtlou_ucl_ac_uk/EdbS7frmOXRPg8VPYX1vlGYBe54s8-2g4aHV-RpmsgVIxQ?e=EPBcrO">model-5.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/output/bf-betaweights/model-5/betaweights.csv">betaweights.csv</a></td>
+  <td><a href="https://liveuclac-my.sharepoint.com/:u:/g/personal/ucbtlou_ucl_ac_uk/EdbS7frmOXRPg8VPYX1vlGYBe54s8-2g4aHV-RpmsgVIxQ?e=EPBcrO">model-5.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/output/bf-betaweights/model-5/betaweights.csv">betaweights.csv</a></td>
 </tr>
 <tr>
-  <td><a href="https://liveuclac-my.sharepoint.com/:u:/g/personal/ucbtlou_ucl_ac_uk/EavsoYo8WE9LgT669XI3waIB1Z8xvIp4TgTfn1vPIYYjFw?e=AYpz0e">model-6.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylophysalia2023/main/fourth-day/output/bf-betaweights/model-1/betaweights.csv">betaweights.csv</a></td>
+  <td><a href="https://liveuclac-my.sharepoint.com/:u:/g/personal/ucbtlou_ucl_ac_uk/EavsoYo8WE9LgT669XI3waIB1Z8xvIp4TgTfn1vPIYYjFw?e=AYpz0e">model-6.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/output/bf-betaweights/model-6/betaweights.csv">betaweights.csv</a></td>
 </tr>
 </table>
 
