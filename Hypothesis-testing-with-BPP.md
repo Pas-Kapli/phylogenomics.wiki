@@ -297,23 +297,21 @@ The python code below illustrates the calculation.
 
 ```python
 import pandas as pd
+import scipy
 
-# set our cutoff
-cutoff = 0.01
+def savage_dickey(cutoff, column, alpha, beta, mcmc_filename):
+  
+  # read the MCMC file for model 2 as a table
+  data = pd.read_table(mcmc_filename)
+  
+  # posterior is the proportion of phi samples smaller than cutoff
+  posterior = len(data.loc[data[column] < cutoff]) / len(data)
+  
+  # prior
+  prior = scipy.stats.beta.cdf(cutoff, a=alpha, b=beta)
 
-# read the MCMC file for model 2 as a table
-data = pd.read_table('mcmc.model2.txt')
-
-# posterior is the proportion of phi samples smaller than cutoff in the MCMC file
-posterior =  len(data.loc[data['phi_x<-w'] < cutoff]) / len(data)
-
-# calculate prior
-# Note: the prior can be calculated using: scipy.stats.beta.cdf(cutoff,a=1,b=1)
-# but since Beta(a=1,b=1) corresponds to the uniform distribution, then the cdf = cutoff.
-prior = cutoff
-
-# calculate bayes factor
-bf = prior / posterior
+  # calculate bayes factor
+  bf = prior / posterior
 
 ```
 
