@@ -164,7 +164,7 @@ bpp --no-pin --cfile baobab.A00.msci.ctl
 
 Typically, we need to make at least two runs in order to check for convergence. We will compare runs when they finish.
 
-### Synchronization point: Make sure everybody reached this stage
+### :zzz: Synchronization point: Make sure everybody reached this stage
 ***
 
 The first part of the output is similar to the [output of the A00 run for the MSC model](Parameter-estimation-under-the-MSC-(Baobab-dataset)#output-screen). In addition, it includes a table detailing the node relationships within the species tree, as well as information on nodes participating in hybridization or introgression events.
