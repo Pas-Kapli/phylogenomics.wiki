@@ -349,5 +349,6 @@ wget https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/s
 chmod +x savage-dickey.py
 ./savage-dickey.py 0.01 "phi:14<-10:x<-w" 1 1 model2-large.mcmc.txt
 ```
+**Do we accept model 2? How about model 3? To test for model 3 use the command `head MCMCFILE` to find the name of the column containing the `phi` column name**
 
 #### Next: [Parellelization and checkpointing](Parallelization-and-checkpointing)
