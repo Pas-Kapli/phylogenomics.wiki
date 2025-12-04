@@ -280,6 +280,18 @@ The approximation reflects how much more (or less) plausible the null region bec
 
 **Note**: this is **not** a log Bayes factor.
 
+
+### Intuition Behind the Savage–Dickey Ratio
+
+Think of the Bayes factor as a measure of how much the data **compress** or **concentrate** the probability mass around $\phi_0$ (the null hypothesis). If the data strongly support the null, then the posterior will place **more mass** near $\phi_0$ than the prior did, and the Bayes factor will favor $M_0$.
+
+- If the **posterior concentrates** around $\phi = 0$ compared to the prior, we gain evidence *against* gene flow.
+- If the **posterior spreads away** from $\phi = 0$, placing less mass in the null region, we gain evidence *for* gene flow (i.e., support for $M_1$).
+
+This method is especially useful because it allows us to quantify support for or against the null without requiring marginal likelihood estimation over the full parameter space.
+
+### Comparison of Model 2 against Model 1
+
 For comparing Model 2 (introgression from *A. digitata* into *A. grandidierii*) against Model 1 (no gene flow) we have $\phi_0 = 0$ (no gene flow) and use a cutoff value of 0.01. We calculate the posterior as the proportion of $\phi$ samples inside Model 2 MCMC file **smaller** than the cutoff. The prior is simply the cumulative density function for our cutoff value. In our case the prior is $Beta(a,b)$. The Bayes factor is the ratio of the prior and the posterior.
 The python code below illustrates the calculation.
 
