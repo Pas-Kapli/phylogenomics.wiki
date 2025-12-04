@@ -250,6 +250,24 @@ $$ B_{36} = \log f(X \mid M_3) - \log f(X \mid M_6) $$
 
 Marginal likelihood calculation [results](results).
 
+#### Plotting E[log-likelihood] vs β for Thermodynamic Integration
+
+[This script](https://raw.githubusercontent.com/bpp/smbe-2025-workshop/refs/heads/main/scripts/bf-plot.py) reads a CSV file (`bf.txt`) containing three columns:
+
+- `beta`: the power posterior parameter (β), ranging from 0 (prior) to 1 (posterior),
+- `weight`: the Gauss–Legendre quadrature weights,
+- `ElnfX`: the average log-likelihood computed from MCMC samples at each β.
+
+and plots the expected log-likelihood  
+
+$$ \mathbb{E}_{\beta}[\log p(X \mid \theta)] $$
+
+against β to assess the smoothness of the thermodynamic integration path.
+
+Below is an example plot for the MSCI model.
+![](https://github.com/bpp/smbe-2025-workshop/blob/main/figs/bfplot.png)
+
+
 ## Bayes factor approximation with the Savage-Dickey density ratio
 
 When comparing **nested models**, we can approximate the Bayes factor using the **Savage–Dickey density ratio**. This method avoids the computational cost of thermodynamic integration and quadrature, making it a convenient alternative when applicable.
