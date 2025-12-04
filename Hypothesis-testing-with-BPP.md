@@ -252,15 +252,32 @@ Marginal likelihood calculation [results](results).
 
 ## Bayes factor approximation with the Savage-Dickey density ratio
 
-An approximation of Bayes factors can be done using the Savage-Dickey density ratio when the models we are comparing are **nested**, thus avoiding the expensive quadrature algorithm. 
+When comparing **nested models**, we can approximate the Bayes factor using the **Savage–Dickey density ratio**. This method avoids the computational cost of thermodynamic integration and quadrature, making it a convenient alternative when applicable.
 
-Suppose $(\phi^{(1)},\phi^{(2)},\ldots,\phi^{(N)})$ is an MCMC sample from the posterior $\pi(\phi\ |\ X)$. These are the $\phi$ values (introgression probability) sampled during the MCMC, with the values for other parameters ignored.
+Suppose we have a scalar parameter $\phi$ (e.g., an introgression probability), and we want to compare:
+* Model $M_1$: $\phi$ is a free parameter (e.g., introgression is allowed),
+* Model $M_0$: $\phi = \phi_0$ is fixed (e.g., no introgression, so $\phi_0 = 0$).
 
-We define a *null region* or region of null effects, $ø : |\phi - \phi_0| < \varepsilon$, inside which $\phi$ is very close to $\phi_0$. The null region is a small part of the parameter space for $M_1$ that represents $M_0$. We then define a Bayes factor to represent the evidence for $M_1$:
+These models are nested, since $M_0$ is a special case of $M_1$ with a fixed parameter value.
+
+Let $(\phi^{(1)},\phi^{(2)},\ldots,\phi^{(N)})$ be an MCMC sample from the **posterior distribution** $\pi(\phi\ |\ X)$ under model $M_1$. These are the $\phi$ values (introgression probability) sampled during the MCMC, with the values for other parameters ignored.
+
+To approximate the Bayes factor, we define a *null region* or region of null effects,around $\phi_0$, for example:
+
+ $$ ø := \\{ \phi\ :\ |\phi - \phi_0| < \varepsilon\\} $$
+
+The null region is a small part of the parameter space for $M_1$ that represents $M_0$, i.e. represnts value of $\phi$ that are "effectively zero" within a small tolerance $\varepsilon$.
+
+The Bayes factor in favor of $M_1$ over $M_0$ is then approximated by:
 
 $$ B_{10,\varepsilon} = \frac{1 - \mathbb{P}(ø\ |\ X)}{\mathbb{P}(ø\ |\ X)} / \frac{1 - \mathbb{P}(ø)}{\mathbb{P}(ø)} \approx \frac{\mathbb{P}(ø)}{\mathbb{P}(ø\ |\ X)}$$
 
-The above equation expresses the bayes factor as a ratio of prior and posterior probabilities of the null region for model M1.
+Here:
+* $\mathbb{P}(ø)$ is the **prior probability** that $\phi$ lies in the null region (under model $M_1$),
+* $\mathbb{P}(ø \mid X)$ is the **posterior probability** that $\phi$ lies in the null region (based on the MCMC samples under $M_1$).
+
+The approximation reflects how much more (or less) plausible the null region becomes after observing the data.
+
 **Note**: this is **not** a log Bayes factor.
 
 For comparing Model 2 (introgression from *A. digitata* into *A. grandidierii*) against Model 1 (no gene flow) we have $\phi_0 = 0$ (no gene flow) and use a cutoff value of 0.01. We calculate the posterior as the proportion of $\phi$ samples inside Model 2 MCMC file **smaller** than the cutoff. The prior is simply the cumulative density function for our cutoff value. In our case the prior is $Beta(a,b)$. The Bayes factor is the ratio of the prior and the posterior.
