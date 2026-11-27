@@ -7,7 +7,7 @@ In this tutorial we will use [mafft](https://mafft.cbrc.jp/alignment/software/) 
 
 ## Alignment with mafft
 
-make sure you are in the "alignments" subfolder. There are three major "accuracy-oriented" algorithms for aligning with Mafft:
+There are three major "accuracy-oriented" algorithms for aligning with Mafft:
 
 1. **L-INS-i** (Large - Iterative Refinement method with local pairwise alignment): Combines the local pairwise alignment method with iterative refinement and is recommended for <200 sequences. L-INS-i can align a set of sequences containing sequences flanking around one alignable domain like in the alignment below where 'X's indicate alignable residues, 'o's indicate unalignable residues and '-'s indicate gaps. **In several independent studies comparing different alignment methods, mafft L-INS-i has been shown to be the most accurate in variable conditions.** 
 
@@ -20,7 +20,7 @@ ooooooooooooooooooooooooooooooooXXXXXXXXXXX-XXXXXXXXXXXXXXX------------------
 ```
 
 
-1. **E-INS-i** (Express - Iterative Refinement method with local pairwise alignment). This approach is suitable for sequences containing large unalignable regions in the middle of the sequences as shown in the alignment below. It is recommended for <200 sequences.
+2. **E-INS-i** (Express - Iterative Refinement method with local pairwise alignment). This approach is suitable for sequences containing large unalignable regions in the middle of the sequences as shown in the alignment below. It is recommended for <200 sequences.
 
 ```
 oooooooooXXX------XXXXooooooooooo---------------oooooooXXXXXooooooooooooooooo--oooooooooooooooo
@@ -32,7 +32,7 @@ oooooooo-XXXXX----XXXX---------------------------------XXXXX---oooooooooo--ooooo
 ```
 
 
-3. **G-INS-i** (Global - Iterative Refinement method with global pairwise alignment)**: It assumes that the entire regions can be aligned and tries to align them globally using the [Needleman-Wunsch algorithm](https://en.wikipedia.org/wiki/Needleman%E2%80%93Wunsch_algorithm). It is suitable for sequences of similar lengths as shown below. 
+3. **G-INS-i** (Global - Iterative Refinement method with global pairwise alignment): It assumes that the entire regions can be aligned and tries to align them globally using the [Needleman-Wunsch algorithm](https://en.wikipedia.org/wiki/Needleman%E2%80%93Wunsch_algorithm). It is suitable for sequences of similar lengths as shown below. 
 
 ```
 XXXXXXXXXXX-XXXXXXXXXXXXXXX
@@ -59,7 +59,7 @@ mafft --localpair --maxiterate 1000 --preservecase locus_1.fasta > locus_1.fasta
 # with "--preservecase" we maintain the upper lower case of the sequences, if this is not defined mafft will convert all sequences to lower case.
 ```
 
-Now let's run mafft for all our loci - this should take about **2-5 minutes**:
+Now let's run mafft for all our loci - this takes about **7-8 minutes**, so if you prefer, skip the loop and download the alignments instead (commented commands below):
 
 ```bash
 for i in *fasta; do mafft --localpair --maxiterate 1000 --preservecase $i > $i.mafft; done

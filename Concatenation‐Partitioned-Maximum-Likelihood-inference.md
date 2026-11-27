@@ -1,12 +1,10 @@
 
 ## Concatenation of filtered data
 
-Make sure you are still in the `phylo` folder. 
-
 Using IQTree2 it is possible to concatenate multiple independent alignments into a super-alignment.
  
 ```bash
-cd ../../concatenation
+cd ~/lizard-exercise/concatenation
 iqtree2 -p ../filtered_alignments/ --out-aln concatenated.fas
 ls
 concatenated.fas  concatenated.fas.nex  concatenated.fas.partitions
@@ -19,16 +17,16 @@ This command creates a concatenated alignment in fasta (concatenated.fas) and ne
 The command also creates a partition file `concatenated.fas.partitions` that provides the order of the loci used and the start and end point of each locus. Note below that the names of the partitions correspond to the names of the fasta files used.
 
 ```
-DNA, locus_1.fasta.mafft.filter = 1-1431
-DNA, locus_10.fasta.mafft.filter = 1432-2277
-DNA, locus_11.fasta.mafft.filter = 2278-3381
-DNA, locus_12.fasta.mafft.filter = 3382-4203
-DNA, locus_13.fasta.mafft.filter = 4204-6393
-DNA, locus_15.fasta.mafft.filter = 6394-6990
-DNA, locus_17.fasta.mafft.filter = 6991-9234
-DNA, locus_18.fasta.mafft.filter = 9235-10068
-DNA, locus_19.fasta.mafft.filter = 10069-10887
-DNA, locus_20.fasta.mafft.filter = 10888-12333
+DNA, locus_1.fasta.mafft.filtered = 1-1380
+DNA, locus_10.fasta.mafft.filtered = 1381-2226
+DNA, locus_11.fasta.mafft.filtered = 2227-3330
+DNA, locus_12.fasta.mafft.filtered = 3331-4149
+DNA, locus_13.fasta.mafft.filtered = 4150-6336
+DNA, locus_14.fasta.mafft.filtered = 6337-8160
+DNA, locus_15.fasta.mafft.filtered = 8161-8751
+DNA, locus_16.fasta.mafft.filtered = 8752-9702
+DNA, locus_17.fasta.mafft.filtered = 9703-11892
+DNA, locus_18.fasta.mafft.filtered = 11893-12726
 ...
 ```
 
@@ -72,6 +70,8 @@ In this exercise we will:
 
 #### 1. Maximum Likelihood under different branch length estimation options
 
+Running all six analyses takes **~1 hour**; you can instead download the results (see the end of this block).
+
 ```bash
 # IQtree and raxml-ng command for inferring under the linked br len model
 iqtree2 -s concatenated.fas -q concatenated.fas.partitions -m GTR+G+FO -pre iqtree-linked
@@ -86,8 +86,14 @@ iqtree2 -s concatenated.fas -sp concatenated.fas.partitions -m GTR+G+FO -pre iqt
 raxml-ng --msa concatenated.fas --model concatenated.fas.partitions.raxml --prefix unlinked --brlen unlinked
 
 mkdir bl-comparisons
-mv *raxml* iqtree-linked.* iqtree-unlinked.* iqtree-scaled.* bl-comparisons/
+mv linked.raxml.* scaled.raxml.* unlinked.raxml.* iqtree-linked.* iqtree-unlinked.* iqtree-scaled.* bl-comparisons/
 cd  bl-comparisons
+
+# Or download the results instead of running the six analyses:
+# wget https://github.com/Pas-Kapli/phylogenomics/raw/refs/heads/main/first-day/bl-comparisons.tar.gz
+# tar -xvzf bl-comparisons.tar.gz
+# rm bl-comparisons.tar.gz
+# cd bl-comparisons
 ```
 
 #### 2. Likelihoods, AICs, and free parameters from log files
@@ -126,7 +132,7 @@ grep -A 3 "Final LogLikelihood" *.raxml.log
 
 cd ../ 
 
-# IQtree command for running under the "GTR+G" model with spp and bootstrap (~25 minutes single thread)
+# IQtree command for running under the "GTR+G" model with spp and bootstrap (several hours on a single thread - download the results instead)
 iqtree2 -s concatenated.fas -spp concatenated.fas.partitions -m GTR+G -pre iqtree-T5 -b 100
 
 # Or download the resulting files: 
@@ -134,7 +140,7 @@ wget https://github.com/Pas-Kapli/phylogenomics/raw/refs/heads/main/first-day/co
 tar -xvzf concat-iqtree-gtr.tar.gz
 rm concat-iqtree-gtr.tar.gz
 
-# IQtree command for running under the best fitting model per partition 
+# IQtree command for running under the best fitting model per partition (several hours on a single thread - download the results instead)
 iqtree2 -s concatenated.fas -spp concatenated.fas.partitions -pre iqtree-T6 -b 100 -m TEST
 
 # Or download the resulting files: 
@@ -144,6 +150,11 @@ rm concat-iqtree-model-sel.tar.gz
 
 # RAxML-ng command:
 # raxml-ng --all --msa concatenated.fas --model concatenated.fas.partitions --bs-trees 100 --brlen scaled --prefix T5
+```
+
+```bash
+# Average bootstrap support of the concatenated tree:
+grep -o ")[0-9][0-9]*:" concat-iqtree-gtr/iqtree-T5.contree | sed "s/[):]//g" | awk '{ total += $1 } END { print total/NR }'
 ```
 
 **Q: Check the average bootstrap support, did it improve compared to the individual gene-trees?**
@@ -181,15 +192,15 @@ Open the the concord.cf.tree file with seaview or figtree and observe the compar
 Although, the default settings is a reasonable choice for many practical cases, computational resources permitting, we might want to increase the number of starting trees to explore the tree space more thoroughly:
 
 ```bash
-raxml-ng --msa concatenated.fas --model partitions.txt --prefix T6 --tree pars{15},rand{15}
+raxml-ng --msa concatenated.fas --model concatenated.fas.partitions.raxml --prefix T6 --tree pars{15},rand{15}
 
 # IQTree
-# iqtree -s concatenated.fas -spp partitions.txt -pre T6 -ntop 15
+# iqtree2 -s concatenated.fas -spp concatenated.fas.partitions -pre T6 -ntop 15
 ```
 Conversely, we can perform a quick-and-dirty search from a single random starting tree using the `--search1` command:
 
 ```bash
-raxml-ng --search1 --msa concatenated.fas --model partitions.txt --prefix T7
+raxml-ng --search1 --msa concatenated.fas --model concatenated.fas.partitions.raxml --prefix T7
 ```
 
 See the difference in Final log-likelihood with the following command:
@@ -218,7 +229,7 @@ By default, RAxML-NG will use a set of heuristics to determine the most efficien
 
 It will automatically determine the "reasonable" number of threads based on the total number of tree searches, alignment length, available memory, and CPU cores.
 
-**Q Check in the concatenation.raxml.log file, how many threads did it decide to use in this case?**
+**Q Check in the T6.raxml.log file, how many threads did it decide to use in this case?**
 
 Try alternative parallelization schemes to test whether it will run faster.
 

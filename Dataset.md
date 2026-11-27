@@ -27,6 +27,7 @@ For practical reasons, we will use a subset of 50 loci for 20 samples correspond
 Prepare the folders that we will be using throughout the tutorial
 
 ```bash
+cd ~
 mkdir lizard-exercise
 cd lizard-exercise
 mkdir data alignments concatenation phylo filtered_alignments
