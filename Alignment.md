@@ -86,7 +86,12 @@ You will now notice that the sequences are now aligned!
 
 In phylogenetics, we are interested in accurately reconstructing orthologous sequences and often aim to avoid misaligned areas that might assume false site homology that might affect phylogenetic inference. A common strategy is to filter ambiguously aligned regions. Filtering can be based on ad hoc criteria regarding alignment quality such as gappyness and sequence similarity or by retaining only the alignment positions that are robust to changes in alignment parameters. Reports on the impact of alignment trimming on the quality of downstream phylogenetic analysis vary (e.g., [Tan et al., 2015](https://academic.oup.com/sysbio/article/64/5/778/1685763), [Talavera and Castresana, 2007](https://academic.oup.com/sysbio/article/56/4/564/1682121)), and hence trimming using automated pipelines should be used cautiously.
 
-We will use a custom Python script for a mild trimming approach that removes highly divergent sequences (average pairwise differences >40%) and filters out columns and alignments with excessive missing data (>50% missing in individual sites, columns, or entire alignments), keeping only alignments with at least 100 non-missing positions.
+We will use a custom Python script for a mild trimming approach that:
+1. removes alignment **columns** in which more than 50% of the sequences have a gap or N (`--column_missing_threshold 0.5`),
+2. discards **alignments** that are shorter than 100 positions after this trimming (`--min_alignment_length 100`),
+3. removes highly divergent **sequences**, i.e., sequences whose average pairwise difference to the other sequences is >40% (`--diff_threshold 0.4`).
+
+The script also requires the options `--missing_threshold` and `--alignment_missing_threshold`, but they are not used in the current version (sequences or alignments are not removed because of missing data).
 
 Go to the "filtered_alignments" folder and download the `filtering.py`
 ```bash
@@ -109,7 +114,12 @@ for i in ../alignments/*mafft; do ./filtering.py $i $(basename "$i").filtered --
 mv filtering.py ../
 ```
 
-## **Q: How many loci and sequences were removed?**
+Compare the length of an alignment before and after filtering:
+```bash
+for f in ../alignments/locus_1.fasta.mafft locus_1.fasta.mafft.filtered; do awk '/^>/{n++; next} n==1{l+=length($0)} END{print FILENAME, l}' $f; done
+```
+
+## **Q: How many loci, sequences and alignment columns were removed? Do you think filtering is necessary for this dataset?**
 
 Next, [Gene Tree reconstruction with Maximum Likelihood](https://github.com/Pas-Kapli/phylogenomics/wiki/Maximum-Likelihood-Gene-Tree-Inference)
 
