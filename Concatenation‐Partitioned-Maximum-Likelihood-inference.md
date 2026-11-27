@@ -114,8 +114,11 @@ grep -A 3 "Final LogLikelihood" *.raxml.log
 1. A tree of *n* tips has 2*n*-3 branches. We have n=20 tips.
 2. We have L=50 loci and each is fit to a GTR+G substitution model. GTR+G has six exchangeability rates, four frequencies and one alpha parameter (not all of these are free parameters).
 3. We have three models for branch lengths, a) *linked* has only one set of branch lengths across loci, b) *scaled* is the same as (a) but has a scaler per locus (not all are free parameters), c)*unlinked* each locus has each own set of branch lengths.
+4. Not all loci contain all 20 samples (check with `grep -c ">" ../../filtered_alignments/*.filtered`).
 
 **Q. Do the calculated number of free parameters match the ones reported in the log files?**
+
+**Q. For the *unlinked* model, IQTree and RAxML-NG report a different number of free parameters. Why? (Hint 4)**
 
 
 #### 4. Compare AICs across models
@@ -123,6 +126,8 @@ grep -A 3 "Final LogLikelihood" *.raxml.log
 **Q1. Based on the calculated AIC scores find the best fitting model?**
 
 **Q2. Is it the same in the two software?**
+
+**Q3. RAxML-NG also reports BIC scores. Does BIC select the same model as AIC? Why might they differ?**
 
 
 
