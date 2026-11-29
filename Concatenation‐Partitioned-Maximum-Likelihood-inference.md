@@ -192,7 +192,7 @@ grep -o ")[0-9][0-9]*:" concat-iqtree-gtr/iqtree-T5.contree | sed "s/[):]//g" | 
 
 ### Compare the two concatenated trees
 
-Did the substitution model (GTR+G for all partitions vs. the best fitting model per partition) change the concatenated tree? Compare the two ML trees, and then the two bootstrap consensus trees, with the RF distance:
+Did the substitution model (GTR+G for all partitions vs. the best fitting model per partition) change the concatenated tree? Compare the two ML trees with the RF distance:
 
 ```bash
 # ML trees
