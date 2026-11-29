@@ -129,6 +129,26 @@ grep -A 5 "Log-likelihood of the tree" *iqtree
 
 **Q. Do the calculated number of free parameters match the ones reported in the output files?**
 
+<details>
+<summary><b>Answer</b></summary>
+
+**Substitution model** (same in all three models): GTR+G+FO has 5 free exchangeabilities (the 6th is fixed), 3 free base frequencies (they sum to 1) and 1 alpha = 9 parameters per locus, so 50 × 9 = **450**.
+
+**Branches:** a tree of 20 tips has 2 × 20 − 3 = **37** branches.
+
+- **linked:** 450 + 37 = **487**
+- **scaled:** 487 + 49 locus scalers (one is fixed, because only the relative rates can be estimated) = **536**
+- **unlinked:** if every locus had all 20 samples: 450 + 50 × 37 = 2300. But many loci lack some samples, and a locus with *n* samples has only 2*n* − 3 branches. IQ-TREE counts only these branches:
+
+```bash
+# sum of (2n - 3) over all loci, and the total including the 450 model parameters
+grep -c ">" ../../filtered_alignments/*.filtered | awk -F: '{s += 2*$2 - 3} END {print s, s + 450}'
+```
+
+which gives 1682 branch lengths and 450 + 1682 = **2132**, the number in `iqtree-unlinked.iqtree`.
+
+</details>
+
 
 #### 4. Compare AICs and BICs across models
 
