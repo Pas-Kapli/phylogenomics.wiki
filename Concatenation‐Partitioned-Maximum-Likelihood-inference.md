@@ -30,11 +30,6 @@ DNA, locus_18.fasta.mafft.filtered = 11893-12726
 ...
 ```
 
-Convert the partition file to raxml-ng compatible - we will need it later!
-```bash
-sed "s/DNA,/GTR+G4m+FO,/g" concatenated.fas.partitions > concatenated.fas.partitions.raxml
-```
-
 <details>
 <summary><b>Stuck? Download the concatenated alignment and partition files</b></summary>
 
@@ -76,34 +71,34 @@ For closely related taxa it might make sense to use the `linked` option while fo
 
 In this exercise we will:
 1. Calculate the ML under the three branch length options and the GTR+G models
-2. Compare likelihoods, number of free parameters, and AICs across methods (raxml and iqtree) to determine whether the results are consistent
+2. Retrieve the likelihoods, numbers of free parameters, AICs and BICs from the output files
 3. Calculate the number of free parameters in each case
-4. Compare AICs across models to identify the best 
+4. Compare AICs and BICs across models to identify the best 
 
 #### 1. Maximum Likelihood under different branch length estimation options
 
-Running all six analyses takes **~1 hour**; you can instead download the results (see the end of this block).
+Running all three analyses takes **~25 minutes**; you can instead download the results (see the end of this block).
 
 ```bash
-# IQtree and raxml-ng command for inferring under the linked br len model
+# IQtree command for inferring under the linked br len model
 iqtree2 -s concatenated.fas -q concatenated.fas.partitions -m GTR+G+FO -pre iqtree-linked
-raxml-ng --msa concatenated.fas --model concatenated.fas.partitions.raxml --prefix linked --brlen linked --threads 2
+# raxml-ng --msa concatenated.fas --model concatenated.fas.partitions.raxml --prefix linked --brlen linked --threads 2
 
-# IQtree and raxml-ng command for inferring under the scaled br len model
+# IQtree command for inferring under the scaled br len model
 iqtree2 -s concatenated.fas -spp concatenated.fas.partitions -m GTR+G+FO -pre iqtree-scaled
-raxml-ng --msa concatenated.fas --model concatenated.fas.partitions.raxml --prefix scaled --brlen scaled --threads 2
+# raxml-ng --msa concatenated.fas --model concatenated.fas.partitions.raxml --prefix scaled --brlen scaled --threads 2
 
-# IQtree and raxml-ng command for inferring under the unlinked br len model
+# IQtree command for inferring under the unlinked br len model
 iqtree2 -s concatenated.fas -sp concatenated.fas.partitions -m GTR+G+FO -pre iqtree-unlinked
-raxml-ng --msa concatenated.fas --model concatenated.fas.partitions.raxml --prefix unlinked --brlen unlinked --threads 2
+# raxml-ng --msa concatenated.fas --model concatenated.fas.partitions.raxml --prefix unlinked --brlen unlinked --threads 2
 
 mkdir bl-comparisons
-mv linked.raxml.* scaled.raxml.* unlinked.raxml.* iqtree-linked.* iqtree-unlinked.* iqtree-scaled.* bl-comparisons/
+mv iqtree-linked.* iqtree-unlinked.* iqtree-scaled.* bl-comparisons/
 cd  bl-comparisons
 ```
 
 <details>
-<summary><b>Stuck? Or skip the six analyses: download their results</b></summary>
+<summary><b>Stuck? Or skip the three analyses: download their results</b></summary>
 
 ```bash
 cd ~/lizard-exercise/concatenation
@@ -114,16 +109,14 @@ cd bl-comparisons
 ```
 </details>
 
-#### 2. Likelihoods, AICs, and free parameters from log files
+#### 2. Likelihoods, AICs, and free parameters from the output files
 
 ```bash
-# Retrieve the information for the iqtree files:
-grep -A 3 "Log-likelihood" *iqtree
+# Retrieve the information from the iqtree files:
+grep -A 5 "Log-likelihood of the tree" *iqtree
 
-# Retrieve the information for the raxml files:
-grep -A 3 "Final LogLikelihood" *.raxml.log
+# (RAxML-NG equivalent: grep -A 3 "Final LogLikelihood" *.raxml.log)
 ```
-**Q. Do the results look consistent?**
 
 
 #### 3. Calculate manually the number of free parameters for each branch length option
@@ -134,18 +127,14 @@ grep -A 3 "Final LogLikelihood" *.raxml.log
 3. We have three models for branch lengths, a) *linked* has only one set of branch lengths across loci, b) *scaled* is the same as (a) but has a scaler per locus (not all are free parameters), c)*unlinked* each locus has each own set of branch lengths.
 4. Not all loci contain all 20 samples (check with `grep -c ">" ../../filtered_alignments/*.filtered`).
 
-**Q. Do the calculated number of free parameters match the ones reported in the log files?**
-
-**Q. For the *unlinked* model, IQTree and RAxML-NG report a different number of free parameters. Why? (Hint 4)**
+**Q. Do the calculated number of free parameters match the ones reported in the output files?**
 
 
-#### 4. Compare AICs across models
+#### 4. Compare AICs and BICs across models
 
 **Q1. Based on the calculated AIC scores find the best fitting model?**
 
-**Q2. Is it the same in the two software?**
-
-**Q3. RAxML-NG also reports BIC scores. Does BIC select the same model as AIC? Why might they differ?**
+**Q2. Does BIC select the same model as AIC? Why might they differ?**
 
 
 
@@ -232,6 +221,8 @@ Although, the default settings is a reasonable choice for many practical cases, 
 
 ```bash
 cd ~/lizard-exercise/concatenation
+# Convert the partition file to the RAxML-NG format
+sed "s/DNA,/GTR+G4m+FO,/g" concatenated.fas.partitions > concatenated.fas.partitions.raxml
 raxml-ng --msa concatenated.fas --model concatenated.fas.partitions.raxml --prefix T6 --tree pars{15},rand{15}
 
 # IQTree
