@@ -114,8 +114,6 @@ cd bl-comparisons
 ```bash
 # Retrieve the information from the iqtree files:
 grep -A 5 "Log-likelihood of the tree" *iqtree
-
-# (RAxML-NG equivalent: grep -A 3 "Final LogLikelihood" *.raxml.log)
 ```
 
 
