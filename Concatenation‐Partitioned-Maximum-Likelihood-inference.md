@@ -10,7 +10,7 @@ ls
 concatenated.fas  concatenated.fas.nex  concatenated.fas.partitions
 ```
 
-This command creates a concatenated alignment in fasta (concatenated.fas) and nexus (concatenated.fas.nex) format by stitching together all the filtered alignments found in the `filtered_alignments` folder. We will continue with the concatenated.fas file. 
+This command creates a concatenated alignment in PHYLIP (concatenated.fas, despite the .fas extension) and nexus (concatenated.fas.nex) format by stitching together all the filtered alignments found in the `filtered_alignments` folder. We will continue with the concatenated.fas file. 
 
 ### Partition file
 
@@ -87,15 +87,15 @@ Running all six analyses takes **~1 hour**; you can instead download the results
 ```bash
 # IQtree and raxml-ng command for inferring under the linked br len model
 iqtree2 -s concatenated.fas -q concatenated.fas.partitions -m GTR+G+FO -pre iqtree-linked
-raxml-ng --msa concatenated.fas --model concatenated.fas.partitions.raxml --prefix linked --brlen linked
+raxml-ng --msa concatenated.fas --model concatenated.fas.partitions.raxml --prefix linked --brlen linked --threads 2
 
 # IQtree and raxml-ng command for inferring under the scaled br len model
 iqtree2 -s concatenated.fas -spp concatenated.fas.partitions -m GTR+G+FO -pre iqtree-scaled
-raxml-ng --msa concatenated.fas --model concatenated.fas.partitions.raxml --prefix scaled --brlen scaled
+raxml-ng --msa concatenated.fas --model concatenated.fas.partitions.raxml --prefix scaled --brlen scaled --threads 2
 
 # IQtree and raxml-ng command for inferring under the unlinked br len model
 iqtree2 -s concatenated.fas -sp concatenated.fas.partitions -m GTR+G+FO -pre iqtree-unlinked
-raxml-ng --msa concatenated.fas --model concatenated.fas.partitions.raxml --prefix unlinked --brlen unlinked
+raxml-ng --msa concatenated.fas --model concatenated.fas.partitions.raxml --prefix unlinked --brlen unlinked --threads 2
 
 mkdir bl-comparisons
 mv linked.raxml.* scaled.raxml.* unlinked.raxml.* iqtree-linked.* iqtree-unlinked.* iqtree-scaled.* bl-comparisons/
@@ -231,6 +231,7 @@ Open the the concord.cf.tree file with seaview or figtree and observe the compar
 Although, the default settings is a reasonable choice for many practical cases, computational resources permitting, we might want to increase the number of starting trees to explore the tree space more thoroughly:
 
 ```bash
+cd ~/lizard-exercise/concatenation
 raxml-ng --msa concatenated.fas --model concatenated.fas.partitions.raxml --prefix T6 --tree pars{15},rand{15}
 
 # IQTree
@@ -239,7 +240,7 @@ raxml-ng --msa concatenated.fas --model concatenated.fas.partitions.raxml --pref
 Conversely, we can perform a quick-and-dirty search from a single random starting tree using the `--search1` command:
 
 ```bash
-raxml-ng --search1 --msa concatenated.fas --model concatenated.fas.partitions.raxml --prefix T7
+raxml-ng --search1 --msa concatenated.fas --model concatenated.fas.partitions.raxml --prefix T7 --threads 2
 ```
 
 See the difference in Final log-likelihood with the following command:

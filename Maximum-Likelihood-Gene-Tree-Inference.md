@@ -30,7 +30,7 @@ cd first
 iqtree2 -s ../../filtered_alignments/locus_1.fasta.mafft.filtered -m GTR+G -pre T2iq
 
 #RAxML-ng command:
-raxml-ng --msa ../../filtered_alignments/locus_1.fasta.mafft.filtered --model GTR+G --prefix T2
+raxml-ng --msa ../../filtered_alignments/locus_1.fasta.mafft.filtered --model GTR+G --prefix T2 --threads 2
 ```
 Note that if you do not specify the `-pre` (IQ-TREE) or `--prefix` (RAxML-NG) option the output files will be named after the locus name. In this case this means that the results would go to the "../../filtered_alignments" folder!
 
@@ -225,16 +225,16 @@ cd bootstrap-all
 cp ../compare-gene-trees/alig-names.txt .
 
 #Execute all the analyses in parallel
-parallel --jobs 36 "iqtree2 -s ../../filtered_alignments/{} -m GTR+G -b 100" < alig-names.txt
+parallel --jobs 4 "iqtree2 -s ../../filtered_alignments/{} -m GTR+G -b 100" < alig-names.txt
 mv ../../filtered_alignments/*.filtered.* .
 ```
 
-Assuming you have a lot of CPUs available, the above `parallel` command will execute 36 of the analyses at the same time. BUT be careful, in the case of RAxML-ng, the default option is to optimize the number of threads to use for each dataset.. if you do not specify the number of threads yourself it might overwhelm your machine. To restrict the number of threads use the options `--threads` and `--workers` as follows:
+Assuming you have a lot of CPUs available, the above `parallel` command will execute 4 of the analyses at the same time (on a shared server, please don't go higher). BUT be careful, in the case of RAxML-ng, the default option is to optimize the number of threads to use for each dataset.. if you do not specify the number of threads yourself it might overwhelm your machine. To restrict the number of threads use the options `--threads` and `--workers` as follows:
 
 ```
 # Execute all the analyses in parallel with a single thread each
 
-#parallel --jobs 36 "raxml-ng --all --msa ../../filtered_alignments/{} --model GTR+G --bs-trees 100 --threads 1 --workers 1" < alig-names.txt
+#parallel --jobs 4 "raxml-ng --all --msa ../../filtered_alignments/{} --model GTR+G --bs-trees 100 --threads 1 --workers 1" < alig-names.txt
 
 #mv ../../filtered_alignments/*.raxml.* .
 ```
