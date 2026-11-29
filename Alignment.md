@@ -59,19 +59,24 @@ mafft --localpair --maxiterate 1000 --preservecase locus_1.fasta > locus_1.fasta
 # with "--preservecase" we maintain the upper lower case of the sequences, if this is not defined mafft will convert all sequences to lower case.
 ```
 
-Now let's run mafft for all our loci - this takes about **7-8 minutes**, so if you prefer, skip the loop and download the alignments instead (commented commands below):
+Now let's run mafft for all our loci - this takes about **7-8 minutes**, so if you prefer, skip the loop and download the alignments instead (see *Stuck?* below):
 
 ```bash
 for i in *fasta; do mafft --localpair --maxiterate 1000 --preservecase $i > $i.mafft; done
 mv *mafft ../alignments
 cd ../alignments
-
-# Download the alignments if you prefer:
-# cd ../alignments
-# wget -cO - https://github.com/Pas-Kapli/phylogenomics/raw/main/first-day/alignments.tar.gz?raw=true > alignments.tar.gz
-# tar -xvzf alignments.tar.gz
-# rm alignments.tar.gz
 ```
+
+<details>
+<summary><b>Stuck? Download the alignments</b></summary>
+
+```bash
+cd ~/lizard-exercise/alignments
+wget https://github.com/Pas-Kapli/phylogenomics/raw/refs/heads/main/first-day/alignments.tar.gz
+tar -xvzf alignments.tar.gz
+rm alignments.tar.gz
+```
+</details>
 
 Use alan to display one of the alignments in the terminal:
 
@@ -91,7 +96,7 @@ We will use a custom Python script for a mild trimming approach that:
 2. discards **alignments** that are shorter than 100 positions after this trimming (`--min_alignment_length 100`),
 3. removes highly divergent **sequences**, i.e., sequences whose average pairwise difference to the other sequences is >40% (`--diff_threshold 0.4`).
 
-The script also requires the options `--missing_threshold` and `--alignment_missing_threshold`, but they are not used in the current version (sequences or alignments are not removed because of missing data).
+The script also requires the options `--missing_threshold` and `--alignment_missing_threshold`, but they are not used in the current version, i.e., there is no filter on the total amount of missing data per sequence or per alignment.
 
 Go to the "filtered_alignments" folder and download the `filtering.py`
 ```bash
@@ -114,12 +119,43 @@ for i in ../alignments/*mafft; do ./filtering.py $i $(basename "$i").filtered --
 mv filtering.py ../
 ```
 
+<details>
+<summary><b>Stuck? Download the filtered alignments</b></summary>
+
+```bash
+cd ~/lizard-exercise
+wget https://github.com/Pas-Kapli/phylogenomics/raw/refs/heads/main/first-day/filtered_alignments.tar.gz
+tar -xvzf filtered_alignments.tar.gz
+rm filtered_alignments.tar.gz
+cd filtered_alignments
+```
+</details>
+
 Compare the length of an alignment before and after filtering:
 ```bash
 for f in ../alignments/locus_1.fasta.mafft locus_1.fasta.mafft.filtered; do awk '/^>/{n++; next} n==1{l+=length($0)} END{print FILENAME, l}' $f; done
 ```
 
 ## **Q: How many loci, sequences and alignment columns were removed? Do you think filtering is necessary for this dataset?**
+
+<details>
+<summary><b>Show the commands for counting loci, sequences and columns</b></summary>
+
+```bash
+# run from the "filtered_alignments" folder
+# Number of loci before and after filtering
+ls ../alignments/*.mafft | wc -l
+ls *.filtered | wc -l
+
+# Number of sequences before and after filtering
+cat ../alignments/*.mafft | grep -c ">"
+cat *.filtered | grep -c ">"
+
+# Total number of alignment columns before and after filtering
+for f in ../alignments/*.mafft; do awk '/^>/{n++; next} n==1{l+=length($0)} END{print l}' $f; done | awk '{s+=$1} END{print s}'
+for f in *.filtered; do awk '/^>/{n++; next} n==1{l+=length($0)} END{print l}' $f; done | awk '{s+=$1} END{print s}'
+```
+</details>
 
 Next, [Gene Tree reconstruction with Maximum Likelihood](https://github.com/Pas-Kapli/phylogenomics/wiki/Maximum-Likelihood-Gene-Tree-Inference)
 

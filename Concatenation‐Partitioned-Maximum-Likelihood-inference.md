@@ -34,6 +34,18 @@ Convert the partition file to raxml-ng compatible - we will need it later!
 ```bash
 sed "s/DNA,/GTR+G4m+FO,/g" concatenated.fas.partitions > concatenated.fas.partitions.raxml
 ```
+
+<details>
+<summary><b>Stuck? Download the concatenated alignment and partition files</b></summary>
+
+```bash
+cd ~/lizard-exercise
+wget https://github.com/Pas-Kapli/phylogenomics/raw/refs/heads/main/first-day/concatenation.tar.gz
+tar -xvzf concatenation.tar.gz
+rm concatenation.tar.gz
+cd concatenation
+```
+</details>
 ## ML inference of concatenated alignment
 
 
@@ -88,13 +100,19 @@ raxml-ng --msa concatenated.fas --model concatenated.fas.partitions.raxml --pref
 mkdir bl-comparisons
 mv linked.raxml.* scaled.raxml.* unlinked.raxml.* iqtree-linked.* iqtree-unlinked.* iqtree-scaled.* bl-comparisons/
 cd  bl-comparisons
-
-# Or download the results instead of running the six analyses:
-# wget https://github.com/Pas-Kapli/phylogenomics/raw/refs/heads/main/first-day/bl-comparisons.tar.gz
-# tar -xvzf bl-comparisons.tar.gz
-# rm bl-comparisons.tar.gz
-# cd bl-comparisons
 ```
+
+<details>
+<summary><b>Stuck? Or skip the six analyses: download their results</b></summary>
+
+```bash
+cd ~/lizard-exercise/concatenation
+wget https://github.com/Pas-Kapli/phylogenomics/raw/refs/heads/main/first-day/bl-comparisons.tar.gz
+tar -xvzf bl-comparisons.tar.gz
+rm bl-comparisons.tar.gz
+cd bl-comparisons
+```
+</details>
 
 #### 2. Likelihoods, AICs, and free parameters from log files
 
@@ -163,7 +181,23 @@ grep -o ")[0-9][0-9]*:" concat-iqtree-gtr/iqtree-T5.contree | sed "s/[):]//g" | 
 ```
 
 **Q: Check the average bootstrap support, did it improve compared to the individual gene-trees?**
-**Q: open the tree with figtree or seaview, did all the support values improve?**
+**Q: open the tree with figtree or seaview (or [IcyTree](https://icytree.org)), did all the support values improve?**
+
+### Compare the two concatenated trees
+
+Did the substitution model (GTR+G for all partitions vs. the best fitting model per partition) change the concatenated tree? Compare the two ML trees, and then the two bootstrap consensus trees, with the RF distance:
+
+```bash
+# ML trees
+iqtree2 -rf concat-iqtree-gtr/iqtree-T5.treefile concat-iqtree-model-sel/iqtree-T6.treefile -pre T5-vs-T6
+cat T5-vs-T6.rfdist
+
+# Bootstrap consensus trees
+iqtree2 -rf concat-iqtree-gtr/iqtree-T5.contree concat-iqtree-model-sel/iqtree-T6.contree -pre T5-vs-T6-contree
+cat T5-vs-T6-contree.rfdist
+```
+
+**Q: Do the two ML trees differ? Do the two consensus trees differ? Open both consensus trees: which branches differ, and how well supported are they?**
 
 ## Compare your inferred tree to the published topology
 

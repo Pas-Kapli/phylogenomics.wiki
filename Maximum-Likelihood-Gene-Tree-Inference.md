@@ -44,6 +44,21 @@ This run produced six output files for IQTree:
 
 **Q: Check out the T2iq.treefile with seaview or figtree, does it look like an easy or difficult phylogeny to resolve?**
 
+*No tree viewer installed?* Print the tree with `cat T2iq.treefile`, copy the text, and paste it into an online viewer: [IcyTree](https://icytree.org) (menu *File → Enter tree directly*) or [iTOL](https://itol.embl.de/upload.cgi) (paste it in the *Tree text* box and click *Upload*). Both work without an account.
+
+<details>
+<summary><b>Stuck? Download the results of this step</b></summary>
+
+```bash
+cd ~/lizard-exercise/phylo
+wget https://github.com/Pas-Kapli/phylogenomics/raw/refs/heads/main/first-day/first.tar.gz
+tar -xvzf first.tar.gz
+rm first.tar.gz
+cd first
+```
+</details>
+
+
 Let's run it for all our alignments (this should take **~4 minutes**):
 ```bash
 cd ../
@@ -52,6 +67,18 @@ cd all-GTR
 for i in ../../filtered_alignments/locus_*.filtered; do iqtree2 -s $i -m GTR+G; done
 mv ../../filtered_alignments/*.filtered.* .
 ```
+
+<details>
+<summary><b>Stuck? Download the GTR+G gene trees</b></summary>
+
+```bash
+cd ~/lizard-exercise/phylo
+wget https://github.com/Pas-Kapli/phylogenomics/raw/refs/heads/main/first-day/all-GTR.tar.gz
+tar -xvzf all-GTR.tar.gz
+rm all-GTR.tar.gz
+cd all-GTR
+```
+</details>
 
 ***
 
@@ -69,6 +96,18 @@ cd all-modeltest
 for i in ../../filtered_alignments/locus_*.filtered; do iqtree2 -s $i; done
 mv ../../filtered_alignments/*.filtered.* .
 ```
+
+<details>
+<summary><b>Stuck? Download the gene trees with model selection</b></summary>
+
+```bash
+cd ~/lizard-exercise/phylo
+wget https://github.com/Pas-Kapli/phylogenomics/raw/refs/heads/main/first-day/all-modeltest.tar.gz
+tar -xvzf all-modeltest.tar.gz
+rm all-modeltest.tar.gz
+cd all-modeltest
+```
+</details>
 
 Check one of the *.log files with a terminal editor nano/pico/vi
 ```bash
@@ -113,6 +152,18 @@ for i in `cat alig-names.txt`; do iqtree2 -rf ../all-GTR/$i*treefile ../all-mode
 grep Tree0 *rfdist
 ```
 
+<details>
+<summary><b>Stuck? Download the tree comparisons</b></summary>
+
+```bash
+cd ~/lizard-exercise/phylo
+wget https://github.com/Pas-Kapli/phylogenomics/raw/refs/heads/main/first-day/compare-gene-trees.tar.gz
+tar -xvzf compare-gene-trees.tar.gz
+rm compare-gene-trees.tar.gz
+cd compare-gene-trees
+```
+</details>
+
 **Q: What possible reasons could be driving this result?**
 
 ***
@@ -132,6 +183,18 @@ iqtree2 -s ../../filtered_alignments/locus_1.fasta.mafft.filtered -m GTR+G -pre 
 #RAxML-ng command:
 #raxml-ng --all --msa ../../filtered_alignments/locus_1.fasta.mafft.filtered --model GTR+G --bs-trees 100 --prefix T4
 ```
+
+<details>
+<summary><b>Stuck? Download the bootstrap results for locus_1</b></summary>
+
+```bash
+cd ~/lizard-exercise/phylo
+wget https://github.com/Pas-Kapli/phylogenomics/raw/refs/heads/main/first-day/bootstrap.tar.gz
+tar -xvzf bootstrap.tar.gz
+rm bootstrap.tar.gz
+cd bootstrap
+```
+</details>
 
 ### Additional output files when including bootstrap:
 
