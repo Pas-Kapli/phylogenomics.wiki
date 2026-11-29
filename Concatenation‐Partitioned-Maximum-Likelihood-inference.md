@@ -198,13 +198,9 @@ Did the substitution model (GTR+G for all partitions vs. the best fitting model 
 # ML trees
 iqtree2 -rf concat-iqtree-gtr/iqtree-T5.treefile concat-iqtree-model-sel/iqtree-T6.treefile -pre T5-vs-T6
 cat T5-vs-T6.rfdist
-
-# Bootstrap consensus trees
-iqtree2 -rf concat-iqtree-gtr/iqtree-T5.contree concat-iqtree-model-sel/iqtree-T6.contree -pre T5-vs-T6-contree
-cat T5-vs-T6-contree.rfdist
 ```
 
-**Q: Do the two ML trees differ? Do the two consensus trees differ? Open both consensus trees: which branches differ, and how well supported are they?**
+**Q: Do the two ML trees differ?**
 
 ## Compare your inferred tree to the published topology
 
