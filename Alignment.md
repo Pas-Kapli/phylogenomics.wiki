@@ -133,7 +133,7 @@ cd filtered_alignments
 
 Compare the length of an alignment before and after filtering:
 ```bash
-for f in ../alignments/locus_1.fasta.mafft locus_1.fasta.mafft.filtered; do awk '/^>/{n++; next} n==1{l+=length($0)} END{print FILENAME, l}' $f; done
+for f in ../alignments/locus_*.fasta.mafft locus_*.fasta.mafft.filtered; do awk '/^>/{n++; next} n==1{l+=length($0)} END{print FILENAME, l}' $f; done
 ```
 
 ## **Q: How many loci, sequences and alignment columns were removed? Do you think filtering is necessary for this dataset?**
