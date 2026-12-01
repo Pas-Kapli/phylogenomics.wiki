@@ -217,7 +217,7 @@ Furthermore, it defines the parameter `phi_z : e -> z` ($\varphi_z$) as the prop
 
 The next part provides a description of the values printed on screen during the MCMC run. BPP prints many values on screen which we can cluster into three categories:
 
-* The first column is a progress indicator with the percentage of the the completed MCMC run. Negative progress means we are still in the burn-in.
+* The first column is a progress indicator with the percentage of the completed MCMC run. Negative progress means we are still in the burn-in.
 * The next block of columns shows the acceptance proportions for each activated MCMC move. In our case we have seven active proposals.
 * The remaining columns indicate information about the chain at that point in the run. Those are running means for three thetas and three taus, the phi parameter, the sum of gene tree log-densities, and the mean log-likelihood.
 

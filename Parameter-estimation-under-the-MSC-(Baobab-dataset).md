@@ -113,6 +113,7 @@ For each A00 run, BPP will create the following files:
 | `JOBNAME.conditional_a1b1.txt` | Theta estimates from using conditionals (NEW)       |
 | `JOBNAME.FigTree.tre`          | Output tree with parameters to be used with FigTree |
 | `JOBNAME.pdf`                  | Tree visualization in PDF format                    |
+| `JOBNAME.compressed-aln.phy`   | Alignments with compressed site patterns            |
 
 where `JOBNAME` is the label provided in the `jobname` control file option.
 
@@ -219,7 +220,7 @@ Restarting timer...
 **The next part provides a description of the values printed on screen during the MCMC run**.
 BPP prints several values on the screen, which we can grouped into three categories:
 1. **Progress Indicator:** The first column shows the percentage of the completed MCMC run. A negative value indicates that the burn-in phase is still ongoing.
-2. **Acceptance Proportions:** The following set of columns displays the acceptance proportions for each active MCMC move. In our case, there are six active proposals.
+2. **Acceptance Proportions:** The following set of columns displays the acceptance proportions for each active MCMC move. In our case, there are seven active proposals.
 3. **Chain Information:** The remaining columns provide details about the chain at that point in the run. This includes running means for three thetas and three taus, the sum of gene tree log-densities, and the mean log-likelihood.
 
 If the `finetune` option is set to 1, BPP will optimize the step-length values during burn-in to ensure that acceptance proportions (Pjump) are around 30%.
@@ -590,7 +591,7 @@ bpp --keep-labels --summary baobab.A00.ctl
 
 ## Convergence
 
-Try completing 4 runs and analyze convergence. A helpful tool is [Tracer](https://github.com/beast-dev/tracer), but BPP provides some helpful summary statistics too. Here, we provide a python script ([scatter-params.py](https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/third-day/scripts/scatter-params.py)) to help plot posterior means and 95% CI for theta and tau parameters. If we are satisfied, we can use one MCMC analysis from BPP or combine them to report parameter estimates. The plotting script can be executed from the command line with
+Try completing 2 runs and analyze convergence. A helpful tool is [Tracer](https://github.com/beast-dev/tracer), but BPP provides some helpful summary statistics too. Here, we provide a python script ([scatter-params.py](https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/third-day/scripts/scatter-params.py)) to help plot posterior means and 95% CI for theta and tau parameters. If we are satisfied, we can use one MCMC analysis from BPP or combine them to report parameter estimates. The plotting script can be executed from the command line with
 
 ```bash
 # go to the folder that contains the two run folders (r1 and r2)
@@ -660,3 +661,5 @@ Below are some results from our runs.
 </tr>
 
 </table>
+
+[Species Tree Inference with Astral](https://github.com/Pas-Kapli/phylogenomics/wiki/Species-Tree-inference-with-Astral) | [BPP assumptions](https://github.com/Pas-Kapli/phylogenomics/wiki/BPP-assumptions-models-and-input-files) | [BPP control file](https://github.com/Pas-Kapli/phylogenomics/wiki/Control-file-format-and-options) | [Species Tree Inference with BPP](https://github.com/Pas-Kapli/phylogenomics/wiki/Species-tree-inference-(Baobab-dataset)) | [Parameter Estimation with BPP](https://github.com/Pas-Kapli/phylogenomics/wiki/Parameter-estimation-under-the-MSC-(Baobab-dataset))

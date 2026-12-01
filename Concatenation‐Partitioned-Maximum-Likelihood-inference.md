@@ -221,6 +221,6 @@ cd concordance
 cat ../../phylo/all-GTR/*treefile > gene_trees-gtr.nwk
 iqtree2 -t ../concat-iqtree-gtr/iqtree-T5.contree --gcf gene_trees-gtr.nwk --prefix concord
 ```
-Open the the concord.cf.tree file with seaview or figtree and observe the comparison among gene-tree and bootstrap support across the concatenated topology.
+Open the concord.cf.tree file with seaview or figtree and observe the comparison among gene-tree and bootstrap support across the concatenated topology.
 
 [Dataset](https://github.com/Pas-Kapli/phylogenomics/wiki/Dataset) | [Alignment](https://github.com/Pas-Kapli/phylogenomics/wiki/Alignment) | [Gene-Tree ML Inference](https://github.com/Pas-Kapli/phylogenomics/wiki/Maximum-Likelihood-Gene-Tree-Inference) | [Concatenation ML Inference](https://github.com/Pas-Kapli/phylogenomics/wiki/Concatenation%E2%80%90Partitioned-Maximum-Likelihood-inference)

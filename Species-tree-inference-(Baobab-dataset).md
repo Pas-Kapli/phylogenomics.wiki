@@ -4,7 +4,7 @@ For the purpose of this tutorial, our dataset is a subset of baobabs (*Adansonia
 
 <img src="https://github.com/Pas-Kapli/phylogenomics/blob/main/figs/Karimi2020-Fig2.png" width="900">
 
-As an **outgroup** we use *Scleronema micranthaum*. Below is the subset of species along with the number of individuals. The dataset consists of 100 loci.
+As an **outgroup** we use *Scleronema micranthum*. Below is the subset of species along with the number of individuals. The dataset consists of 100 loci.
 
 <table>
 <tr>
@@ -36,13 +36,13 @@ As an **outgroup** we use *Scleronema micranthaum*. Below is the subset of speci
 <td>2</td>
 </tr>
 <tr>
-<td><i>S. micranthaum</i></td>
+<td><i>S. micranthum</i></td>
 <td>Smic</td>
 <td>1</td>
 </tr>
 </table>
 
-## Running BPP on the Amazon cloud
+## Running BPP
 
 Connect to Amazon cloud with your username and .pem file. Make sure you have changed the permission of the .pem file before connecting.
 
@@ -142,11 +142,12 @@ bpp --no-pin --cfile baobab.A01.ctl
 Typically, we need to make at least two independent runs (with different starting seeds) in order to check for convergence. We will compare runs when they finish.
 
 For each A01 run, BPP will create the following files:
-|      Filename      |             Description            |
-| ------------------ | ---------------------------------- |
-| `JOBNAME.mcmc.txt` | MCMC sample file                   |
-| `JOBNAME.txt`      | Output file (log of screen output) |
-| `JOBNAME.SeedUsed` | Seed used for this run             |
+|           Filename            |                 Description                  |
+| ----------------------------- | -------------------------------------------- |
+| `JOBNAME.mcmc.txt`            | MCMC sample file                             |
+| `JOBNAME.txt`                 | Output file (log of screen output)           |
+| `JOBNAME.SeedUsed`            | Seed used for this run                       |
+| `JOBNAME.compressed-aln.phy`  | Alignments with compressed site patterns     |
 
 where `JOBNAME` is the label provided in the `jobname` control file option.
 
@@ -237,7 +238,7 @@ Restarting timer...
 
 The next part provides a description of the values printed on screen during the MCMC run.
 BPP prints many values on screen which we can cluster into three categories:
-1. The first column is a progress indicator with the percentage of the the completed MCMC run. Negative progress means we are still in the burn-in.
+1. The first column is a progress indicator with the percentage of the completed MCMC run. Negative progress means we are still in the burn-in.
 2. The next block of columns shows the acceptance proportions for each activated MCMC move. In our case we have 8 active proposals.
 3. The remaining columns indicate information about the chain at that point in the run, e.g. running means for the root theta and tau, sum of gene tree log-densities, and mean log-likelihood.
 
@@ -324,7 +325,7 @@ New finetune:      7.70501 0.00180 0.00154 0.00527 0.00025 0.01656
 
 43:41 spent in MCMC
 ```
-**Note:** After each round of step length optimization, BPP outputs a line with the optimizes step length values. This line can be directly incorporated into your control file for improved performance:
+**Note:** After each round of step length optimization, BPP outputs a line with the optimized step length values. This line can be directly incorporated into your control file for improved performance:
 
 ```
 finetune = 1 Gage:7.705014 Gspr:0.001805 th1:0.001541 th2:0.005268 tau:0.000252 mix:0.016563

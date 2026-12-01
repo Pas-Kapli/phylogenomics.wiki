@@ -99,23 +99,23 @@ species&tree =  6  Adig Agra Agre Amad Arub Smic
                    (((Agra, (Smic,Amad)),(Adig,Agre)),Arub);
 
 
-  usedata = 1      #  0: do no use data (prior); 1: use sequence data
+  usedata = 1      #  0: do not use data (prior); 1: use sequence data
     nloci = 100    # number of data sets (alignments) in seqfile
 
 cleandata = 0      # remove sites with ambiguity data (1:yes, 0:no)?
 phase = 0 0 0 0 0 0     # phase data
 
 # gamma and inverse gamma priors on thetas and root tau
- thetaprior = 3 0.02           # Inverse-Gamma(a, b) for thetas
- tauprior   = 3 0.07           # Inverse-Gamma(a, b) for root tau
+ thetaprior = gamma 3 300      # Gamma(a, b) for thetas
+ tauprior   = gamma 3 85       # Gamma(a, b) for root tau
 
-# equivalently, we could have used:
-# thetaprior = invgamma 3 0.02  
-# tauprior   = invgamma 3 0.07
+# inverse gamma priors are also available
+# thetaprior = invgamma 3 0.02  # Inverse-Gamma(a, b) for thetas
+# tauprior   = invgamma 3 0.07  # Inverse-Gamma(a, b) for root tau
 
-# gamma priors are also available
-#thetaprior = gamma 3 300     # Gamma(a,b) for theta
-#tauprior   = gamma 3 85      # Gamma(a,b) for root tau
+# equivalently (Inverse-Gamma is the default if no distribution is named):
+# thetaprior = 3 0.02
+# tauprior   = 3 0.07
 
 # auto-adjust step lengths during burnin (1: yes, 0: no)
 # Potentially, followed by a list of key:val entries, where 
@@ -140,7 +140,7 @@ sampfreq = 5           # log sample every 5th step (after burnin)
 ```
 ### Priors on theta and tau
 
-All $\theta$ parameters (both modern and extinct ancestral species) in the MSC model are assigned one of the following four available priors:
+All $\theta$ parameters (both modern and extinct ancestral species) in the MSC model are assigned one of the following three available priors:
 
 ```
 thetaprior = gamma a b          # Gamma(a,b) 
@@ -148,14 +148,14 @@ thetaprior = invgamma a b       # Inverse-Gamma(a,b) with estimation of theta
 thetaprior = invgamma a b int   # Inverse-Gamma(a,b) with integrated-out theta
 ```
 
-The prior for the the root node $\tau$ is:
+The prior for the root node $\tau$ is:
 ```
 tauprior = gamma a b           # Gamma(a,b)
 tauprior = invgamma a b        # Inverse-Gamma(a,b)
 ```
 Inverse-Gamma is used by default if the distribution is not specified (e.g. thetaprior = a b)
 
-In our demo, we use a diffuse prior by setting the shape $a=2$, and we adjust the rate parameter ($b$) to reflect the mean ($a/b$).
+In our demo, we use a diffuse prior by setting the shape $a=3$, and we adjust the rate parameter ($b$) to reflect the mean ($a/b$).
 
 ![](https://github.com/Pas-Kapli/phylogenomics/blob/main/figs/plot-prior.png)
 
@@ -173,8 +173,8 @@ qgamma(c(0.025, 0.975), a, b)      # calculates the 95% interval
 # install invgamma packages if not installed yet
 install.packages("invgamma")
 library("invgamma")
-a <- 3; b <- 0.002;
-curve(dinvgamma(x,a,b), from=0, to=0.01)
+a <- 3; b <- 0.02;
+curve(dinvgamma(x,a,b), from=0, to=0.03)
 qinvgamma(c(0.025, 0.975), a, b)   # calculates the 95% interval
 ```
 
