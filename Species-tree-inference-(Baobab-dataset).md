@@ -15,11 +15,13 @@ As an **outgroup** we use *Scleronema micranthum*. Below is the subset of specie
 <tr>
 <td><i>A. digitata</i></td>
 <td>Adig</td>
-<td>3</td>
+<td>2</td>
 </tr>
-<td><i>A. grandidierii</i></td>
+<tr>
+<td><i>A. grandidieri</i></td>
 <td>Agra</td>
 <td>2</td>
+</tr>
 <tr>
 <td><i>A. gregorii</i></td>
 <td>Agre</td>
@@ -53,7 +55,7 @@ ssh -i file.pem userX@IP
 
 If you are running BPP on **your own PC** please follow the [Installation](Installation) instructions to obtain a BPP binary for your operating system and computer architecture.
 
-We will use the following folder structure:
+We will use the following folder structure in your home directory:
 ```
 `-- DAY-3
     |-- baobab

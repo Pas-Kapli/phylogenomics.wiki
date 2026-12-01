@@ -12,8 +12,9 @@ ssh -i file.pem userX@IP
 
 If you are running BPP on your local computer, follow the [Installation](https://github.com/Pas-Kapli/phylogenomics/wiki/Installation) instructions to obtain a BPP binary compatible with your operating system and computer architecture.
 
-We will use the following folder structure:
+We will use the following folder structure, inside the folder `DAY-3` in your home directory:
 ```
+.
 |-- baobab
 |   |-- A00
 |   |   |-- baobab.A00.ctl
@@ -34,7 +35,7 @@ We will use the following folder structure:
         `-- r2
             `-- baobab.A01.ctl
 
-10 directories, 9 files
+11 directories, 9 files
 ```
 The steps below outline how to create the folder structure and copy the control files into the appropriate directories for running BPP. The section for downloading and extracting data files is commented out, as this step has already been completed.
 
@@ -60,6 +61,7 @@ To verify that your folder structure matches the one described above, use the fo
 cd ~/DAY-3
 tree --charset=ascii
 ```
+Your listing will also show the output files of your A01 runs (in `BPP/A01/r1`, and in `BPP/A01/r2` if you made the second run), so `tree` will report more than 9 files.
 
 Ensure that the BPP control files in `DAY-3/BPP/A00/r1` and `DAY-3/BPP/A00/r2` reference the correct PHYLIP (sequence alignment) and map files. The `seqfile` and `imapfile` fields should follow the structure shown below:
 

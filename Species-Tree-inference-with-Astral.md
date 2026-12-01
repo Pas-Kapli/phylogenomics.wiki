@@ -1,4 +1,4 @@
-[Astral](https://github.com/smirarab/ASTRAL) is species tree inference program that takes as input a set of pre-computed unrooted gene-trees. Astral is statistically consistent under the multi-species coalescent model and it is therefore often used as an alternative to the concatenation approach for assessing whether the case under study might be affected by the Anomaly Zone. 
+[Astral](https://github.com/smirarab/ASTRAL) is a species tree inference program that takes as input a set of pre-computed unrooted gene-trees. Astral is statistically consistent under the multi-species coalescent model and it is therefore often used as an alternative to the concatenation approach for assessing whether the case under study might be affected by the Anomaly Zone. 
 
 Download the [data](https://github.com/Pas-Kapli/phylogenomics/wiki/Species-tree-inference-(Baobab-dataset)#dataset):
 
@@ -20,7 +20,7 @@ We saw how to do that on the [first day](https://github.com/Pas-Kapli/phylogenom
 
 ```bash
 # This will take about 2 minutes
-for i in locus-*; do iqtree2 -m GTR+G -s $i; done
+for i in locus-*.phy; do iqtree2 -m GTR+G -s $i; done
 
 #Collect all the ML trees in a single file 
 cat *treefile > baobap-mltrees.txt 
@@ -48,7 +48,7 @@ species_name [number of individuals] individual_1 individual_2 ...
 species_name:individual_1,individual_2,...
 ```
 
-Particularly for the baobaps the map file looks like this:
+Particularly for the baobabs the map file looks like this:
 ```
 Adig:Adi001,Adi002
 Agra:Aga001,Aga002	

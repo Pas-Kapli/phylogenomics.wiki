@@ -54,7 +54,7 @@ Here, we will compare the following six models:
     <td>1</td><td>The backbone species tree from Karimi et al. (2020)</td><td><a href="https://github.com/Pas-Kapli/phylogenomics/blob/main/fourth-day/adansonia/bayes-factors/model1.ctl">model1.ctl</a></td>
   </tr>
   <tr>
-    <td>2</td><td>Episodic introgression from <i>A. digitata</i> into <i>A. grandidierii</i></td></td><td><a href="https://github.com/Pas-Kapli/phylogenomics/blob/main/fourth-day/adansonia/bayes-factors/model2.ctl">model2.ctl</a></td>
+    <td>2</td><td>Episodic introgression from <i>A. digitata</i> into <i>A. grandidieri</i></td></td><td><a href="https://github.com/Pas-Kapli/phylogenomics/blob/main/fourth-day/adansonia/bayes-factors/model2.ctl">model2.ctl</a></td>
   </tr>
   <tr>
     <td>3</td><td>Episodic introgression from <i>A. rubrostipa</i> into <i>A. madagascariensis</i></td></td><td><a href="https://github.com/Pas-Kapli/phylogenomics/blob/main/fourth-day/adansonia/bayes-factors/model3.ctl">model3.ctl</a></td>
@@ -312,7 +312,7 @@ This method is especially useful because it allows us to quantify support for or
 
 ### Comparison of Model 2 against Model 1
 
-For comparing Model 2 (introgression from *A. digitata* into *A. grandidierii*) against Model 1 (no gene flow) we have $\phi_0 = 0$ (no gene flow) and use a cutoff value of 0.01. We calculate the posterior as the proportion of $\phi$ samples inside Model 2 MCMC file **smaller** than the cutoff. The prior is simply the cumulative density function for our cutoff value. In our case the prior is $Beta(a,b)$. The Bayes factor is the ratio of the prior and the posterior.
+For comparing Model 2 (introgression from *A. digitata* into *A. grandidieri*) against Model 1 (no gene flow) we have $\phi_0 = 0$ (no gene flow) and use a cutoff value of 0.01. We calculate the posterior as the proportion of $\phi$ samples inside Model 2 MCMC file **smaller** than the cutoff. The prior is simply the cumulative density function for our cutoff value. In our case the prior is $Beta(a,b)$. The Bayes factor is the ratio of the prior and the posterior.
 The python code below illustrates the calculation.
 
 ```python
