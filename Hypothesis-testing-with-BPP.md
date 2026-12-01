@@ -181,7 +181,7 @@ BFbeta = B E_b(lnf(X)) = L
 ```
 you can also obtain the value by grepping the output file with BFbeta, once your run finishes:
 ```bash
-grep BFbeta out.modelX.txt
+grep BFbeta modelX.txt
 ```
 
 you can copy value L into the correspodning line in `betaweights.csv`. Make sure the value in the *beta* column matches the BPP output.
@@ -339,7 +339,7 @@ You can download the following [script file](https://raw.githubusercontent.com/P
 ```
 wget https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/scripts/savage-dickey.py
 chmod +x savage-dickey.py
-./savage-dickey.py 0.01 "phi:14<-10:x<-w" 1 1 mcmc.model2.txt
+./savage-dickey.py 0.01 "phi:14<-10:x<-w" 1 1 model2-large.mcmc.txt
 ```
 **Note:** it's important to enclose the column name "phi_x<-w" in quotes to escape the character <-, which may otherwise cause issues with the linux shell (bash).
 
@@ -361,6 +361,7 @@ Below is a table of completed long runs for the six models. You can use those to
 
 Below is an example for comparing model 2 against model 1.
 ```bash
+mkdir -p ~/DAY-4/SD
 cd ~/DAY-4/SD
 wget https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/bf/model2-large.tar.bz2
 tar xvjf model2-large.tar.bz2
