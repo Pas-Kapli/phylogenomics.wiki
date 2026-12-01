@@ -166,15 +166,30 @@ bpp --cfile baobab.A01.ctl
 
 The output displayed on the screen is also saved in a file named according to the `jobname` option specified in the control file, with a `.txt` extension. For instance, if `jobname = long-run`, the output file will be named `long-run.txt`. See a sample [output file](https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/third-day/output/out.baobab.A01.txt) for the Baobab dataset.
 
-**The first part of the output summarizes the input data**. In particular there is a short description of the data for each locus, followed by the alignments in compressed form : i.e. sites with the same likelihood according to the specified substitution model are collapsed into a single site and a weight (number of times observed) is set for each such cluster of sites.
+**Important note:** The output shown here will differ from the output of your run. The discrepancies can be attributed to several factors. One major reason is the variance due to different seeds used for the pseudorandom number generator. However, a more crucial distinction lies in the scale of the runs. The output presented here is from a longer run with the following settings:
+```
+burnin = 50000
+sampfreq = 5
+nsample = 100000
+```
+This configuration results in a total of `burnin + sampfreq * nsample = 550,000` MCMC steps, with 100,000 samples collected. In contrast, your current runs are smaller in scale, with settings:
 
 ```
-Analysis started at: Fri Nov 29 15:28:22 2024
-Using BPP version: 4.8.2
-pver sha1: 1a053a3b61831dc4fb680235a5f6e63e8158ea54
+burnin = 50000
+sampfreq = 2
+nsample = 50000
+```
+This corresponds to 150,000 MCMC steps, with 50,000 samples collected. As a result, the burn-in makes up a larger share of your run, and the first progress line on your screen reads -45% instead of the -5% shown here.
+
+**The first part of the output summarizes the input data**. In particular there is a short description of the data for each locus, followed by a line reporting that the alignments were written in compressed form to the file `JOBNAME.compressed-aln.phy`: i.e. sites with the same likelihood according to the specified substitution model are collapsed into a single site and a weight (number of times observed) is set for each such cluster of sites.
+
+```
+Analysis started at: Tue Dec  1 16:20:01 2026
+Using BPP version: 4.8.7
+pver sha1: a84db12a15c6d7350cc3f9510a6d790972400af1
 Command: bpp --cfile baobab.A01.ctl 
 
-Seed: 2051843109 (randomly generated)
+Seed: 1291980393 (randomly generated)
 Initial species tree: (((Agra, (Smic,Amad)),(Adig,Agre)),Arub);
 
  Locus | Model | Sequences | Length | Ambiguous sites | Compressed | Base freqs 
@@ -189,29 +204,8 @@ Initial species tree: (((Agra, (Smic,Amad)),(Adig,Agre)),Arub);
     99 |  JC69 |        10 |   2487 |            1310 |         65 |      Fixed 
    100 |  JC69 |        10 |   1443 |             612 |         33 |      Fixed 
 
-COMPRESSED ALIGNMENTS
+Writing multilocus alignments with compressed site patterns in baobab.compressed-aln.phy
 
-10 19 P
-^Age001     TGGTCACAAT TCCTTAXXX
-^Adi002     TGGTCACAAT TTTCACXXX
-.
-.
-^Ama018     TGGTCCGTAT TCCCATXXX
-^Aga002     TAXTTACTAT TCCCATXGX
-905 4 3 17 1 2 1 1 2 2 1 1 3 1 6 1 3 3 3
-
-10 18 P
-^Age001     CGCGTACCTG CAACTXXX
-^Adi002     CGCGTACCTG TGGGAAAC
-.
-.
-^Ama018     CGTGTGCCTC CAGGAAAC
-^Aga002     CACATACCTG CAGGAAAC
-777 1 2 5 25 3 1 1 1 1 1 2 1 39 1 70 1 1
-
-.
-.
-.
 
 Per-locus sequences in data and 'species&tree' tag:
 C.File | Data |                Status                | Population
@@ -225,13 +219,8 @@ C.File | Data |                Status                | Population
 
 
 Initial MSC density and log-likelihood of observing data:
-log-PG0 = 3832.506447   log-L0 = -483964.113249
+log-PG0 = 3877.098047   log-L0 = -483622.961673
 
-Distributing workload to threads:
- Thread 0 : loci [ 1 -  26), Patterns/Seqs/Load : 1063 / 250 / 10630
- Thread 1 : loci [26 -  51), Patterns/Seqs/Load : 1034 / 250 / 10340
- Thread 2 : loci [51 -  76), Patterns/Seqs/Load : 1011 / 250 / 10110
- Thread 3 : loci [76 - 101), Patterns/Seqs/Load : 1007 / 250 / 10070
 0:00 taken to read and process data..
 Restarting timer...
 ```
@@ -239,7 +228,7 @@ Restarting timer...
 The next part provides a description of the values printed on screen during the MCMC run.
 BPP prints many values on screen which we can cluster into three categories:
 1. The first column is a progress indicator with the percentage of the completed MCMC run. Negative progress means we are still in the burn-in.
-2. The next block of columns shows the acceptance proportions for each activated MCMC move. In our case we have 8 active proposals.
+2. The next block of columns shows the acceptance proportions for each activated MCMC move. In our case we have 9 active proposals.
 3. The remaining columns indicate information about the chain at that point in the run, e.g. running means for the root theta and tau, sum of gene tree log-densities, and mean log-likelihood.
 
 If `finetune` was set to 1, BPP will adjust step-length values during burn-in, such that acceptance proportions (Pjump) are around 30%.
@@ -266,69 +255,67 @@ log-PG: log-probability of gene trees (MSC)
      |              Acceptance proportions              |
 Prgs | Gage Gspr  th1  th2  thg  tau  mix   Sspr   Ssnl | theta1    tau1       log-PG          log-L
 ---------------------------------------------------------------------------------------------------
- -15%  0.33 0.41 0.82 0.57 0.96 0.08 0.01 0.0208 0.0000   0.0349  0.0127   3561.44170  -451094.96385  1:50
 
                      Gage    Gspr     th1     th2     tau     mix  
-Current Pjump:     0.32866 0.41003 0.82230 0.56874 0.08137 0.00616
+Current Pjump:     0.32842 0.40948 0.71703 0.64146 0.08512 0.00608
 Current finetune:  5.00000 0.00100 0.00050 0.00200 0.00100 0.30000
-New finetune:      5.56999 0.00147 0.00342 0.00488 0.00025 0.00570
+New finetune:      5.56503 0.00147 0.00206 0.00622 0.00026 0.00562
 
-=> 'finetune = 1 Gage:5.569988 Gspr:0.001474 th1:0.003424 th2:0.004880 tau:0.000252 mix:0.005697'
+=> 'finetune = 1 Gage:5.565026 Gspr:0.001471 th1:0.002060 th2:0.006217 tau:0.000264 mix:0.005623'
 
- -10%  0.33 0.34 0.08 0.38 0.96 0.30 0.64 0.0282 0.0000   0.0347  0.0129   3551.28415  -451078.26223  3:39
-
-                     Gage    Gspr     th1     th2     tau     mix  
-Current Pjump:     0.32886 0.33729 0.07947 0.37578 0.30108 0.64096
-Current finetune:  5.56999 0.00147 0.00342 0.00488 0.00025 0.00570
-New finetune:      6.20945 0.00169 0.00084 0.00642 0.00025 0.01768
-
-=> 'finetune = 1 Gage:6.209451 Gspr:0.001694 th1:0.000843 th2:0.006416 tau:0.000253 mix:0.017678'
-
-  -5%  0.33 0.31 0.51 0.27 0.96 0.30 0.27 0.0290 0.0000   0.0343  0.0132   3516.38393  -451079.71317  5:29
+  -5%  0.33 0.34 0.20 0.25 0.96 0.28 0.64 0.0508 0.0000   0.0344  0.0131   3548.71974  -451080.19697  3:50
 
                      Gage    Gspr     th1     th2     tau     mix  
-Current Pjump:     0.32848 0.31228 0.51429 0.27206 0.30176 0.27328
-Current finetune:  6.20945 0.00169 0.00084 0.00642 0.00025 0.01768
-New finetune:      6.91260 0.00178 0.00173 0.00573 0.00026 0.01588
+Current Pjump:     0.32905 0.33807 0.20460 0.25257 0.27842 0.64480
+Current finetune:  5.56503 0.00147 0.00206 0.00622 0.00026 0.00562
+New finetune:      6.20829 0.00170 0.00135 0.00511 0.00024 0.01768
 
-=> 'finetune = 1 Gage:6.912598 Gspr:0.001776 th1:0.001731 th2:0.005735 tau:0.000255 mix:0.015881'
+=> 'finetune = 1 Gage:6.208292 Gspr:0.001696 th1:0.001346 th2:0.005111 tau:0.000242 mix:0.017684'
 
-   0%  0.33 0.30 0.27 0.28 0.96 0.30 0.31 0.0323 0.0000   0.0342  0.0133   3556.70876  -451081.63183  7:18
 
                      Gage    Gspr     th1     th2     tau     mix  
-Current Pjump:     0.32882 0.30421 0.27106 0.27867 0.29685 0.31096
-Current finetune:  6.91260 0.00178 0.00173 0.00573 0.00026 0.01588
-New finetune:      7.70501 0.00180 0.00154 0.00527 0.00025 0.01656
+Current Pjump:     0.32867 0.31194 0.35702 0.30904 0.31070 0.27064
+Current finetune:  6.20829 0.00170 0.00135 0.00511 0.00024 0.01768
+New finetune:      6.91629 0.00178 0.00166 0.00529 0.00025 0.01571
 
-=> 'finetune = 1 Gage:7.705014 Gspr:0.001805 th1:0.001541 th2:0.005268 tau:0.000252 mix:0.016563'
+=> 'finetune = 1 Gage:6.916287 Gspr:0.001775 th1:0.001659 th2:0.005292 tau:0.000252 mix:0.015713'
 
-   5%  0.33 0.30 0.28 0.40 0.96 0.31 0.30 0.0272 0.0000   0.0344  0.0132   3514.34290  -451080.55856  9:08
-  10%  0.33 0.30 0.29 0.39 0.96 0.31 0.30 0.0270 0.0000   0.0343  0.0132   3553.07286  -451080.50897  10:57
-  15%  0.33 0.30 0.30 0.39 0.96 0.30 0.30 0.0283 0.0000   0.0344  0.0131   3538.70714  -451079.84679  12:47
-  20%  0.33 0.30 0.30 0.39 0.96 0.30 0.30 0.0293 0.0000   0.0344  0.0131   3518.19284  -451079.83587  14:36
-  25%  0.33 0.30 0.30 0.39 0.96 0.30 0.29 0.0298 0.0000   0.0345  0.0131   3506.70432  -451079.59238  16:25
-  30%  0.33 0.30 0.30 0.39 0.96 0.30 0.29 0.0285 0.0000   0.0346  0.0130   3508.08477  -451079.14758  18:14
-  35%  0.33 0.30 0.31 0.39 0.96 0.30 0.29 0.0284 0.0000   0.0346  0.0130   3500.53754  -451079.29382  20:02
-  40%  0.33 0.30 0.31 0.39 0.96 0.30 0.29 0.0288 0.0000   0.0346  0.0130   3506.33342  -451079.19990  21:51
-  45%  0.33 0.30 0.31 0.39 0.96 0.30 0.29 0.0293 0.0000   0.0346  0.0130   3566.63903  -451079.05243  23:40
-  50%  0.33 0.30 0.31 0.39 0.96 0.30 0.29 0.0302 0.0000   0.0346  0.0130   3519.86549  -451078.99683  25:29
-  55%  0.33 0.30 0.31 0.39 0.96 0.30 0.29 0.0306 0.0000   0.0346  0.0130   3531.45622  -451078.75825  27:18
-  60%  0.33 0.30 0.31 0.39 0.96 0.30 0.29 0.0304 0.0000   0.0346  0.0130   3536.83618  -451078.95222  29:07
-  65%  0.33 0.30 0.31 0.39 0.96 0.30 0.29 0.0304 0.0000   0.0346  0.0130   3534.57121  -451078.85668  30:56
-  70%  0.33 0.30 0.31 0.39 0.96 0.30 0.29 0.0303 0.0000   0.0346  0.0130   3524.73794  -451078.88717  32:46
-  75%  0.33 0.30 0.31 0.39 0.96 0.30 0.29 0.0300 0.0000   0.0346  0.0130   3555.70437  -451078.95513  34:35
-  80%  0.33 0.30 0.31 0.39 0.96 0.30 0.29 0.0300 0.0000   0.0346  0.0130   3545.63726  -451078.79563  36:24
-  85%  0.33 0.30 0.31 0.39 0.96 0.30 0.29 0.0303 0.0000   0.0346  0.0130   3555.11558  -451078.82334  38:13
-  90%  0.33 0.30 0.31 0.39 0.96 0.30 0.29 0.0300 0.0000   0.0346  0.0130   3540.76753  -451078.89931  40:02
-  95%  0.33 0.30 0.31 0.39 0.96 0.30 0.29 0.0298 0.0000   0.0346  0.0130   3564.16339  -451078.86333  41:52
- 100%  0.33 0.30 0.32 0.39 0.96 0.30 0.29 0.0295 0.0000   0.0346  0.0130   3532.69089  -451078.84503  43:41
+   0%  0.33 0.30 0.28 0.30 0.96 0.30 0.31 0.0379 0.0000   0.0347  0.0129   3543.26438  -451079.33582  7:41
 
-43:41 spent in MCMC
+                     Gage    Gspr     th1     th2     tau     mix  
+Current Pjump:     0.32870 0.30383 0.27792 0.30096 0.30048 0.30728
+Current finetune:  6.91629 0.00178 0.00166 0.00529 0.00025 0.01571
+New finetune:      7.70579 0.00180 0.00152 0.00531 0.00025 0.01616
+
+=> 'finetune = 1 Gage:7.705789 Gspr:0.001802 th1:0.001520 th2:0.005312 tau:0.000253 mix:0.016159'
+
+   5%  0.33 0.30 0.32 0.31 0.96 0.30 0.30 0.0278 0.0000   0.0345  0.0131   3559.68594  -451079.70635  11:33
+  10%  0.33 0.30 0.31 0.31 0.96 0.30 0.30 0.0317 0.0000   0.0344  0.0131   3573.91437  -451079.70802  15:24
+  15%  0.33 0.30 0.31 0.31 0.96 0.30 0.30 0.0350 0.0000   0.0344  0.0131   3549.33912  -451079.82721  19:16
+  20%  0.33 0.30 0.31 0.31 0.96 0.30 0.30 0.0357 0.0000   0.0345  0.0131   3517.79095  -451079.41429  23:07
+  25%  0.33 0.30 0.31 0.31 0.96 0.30 0.30 0.0358 0.0000   0.0345  0.0131   3532.28586  -451079.53304  26:59
+  30%  0.33 0.30 0.31 0.31 0.96 0.30 0.30 0.0347 0.0000   0.0345  0.0131   3530.27425  -451079.78277  30:50
+  35%  0.33 0.30 0.31 0.31 0.96 0.30 0.30 0.0333 0.0000   0.0345  0.0131   3522.45118  -451079.58416  34:41
+  40%  0.33 0.30 0.31 0.31 0.96 0.30 0.30 0.0325 0.0000   0.0345  0.0131   3481.26409  -451079.50138  38:33
+  45%  0.33 0.30 0.31 0.31 0.96 0.30 0.30 0.0322 0.0000   0.0345  0.0131   3534.47205  -451079.51807  42:24
+  50%  0.33 0.30 0.31 0.31 0.96 0.30 0.30 0.0320 0.0000   0.0345  0.0131   3552.28947  -451079.46584  46:16
+  55%  0.33 0.30 0.31 0.31 0.96 0.30 0.30 0.0319 0.0000   0.0345  0.0131   3547.19650  -451079.47001  50:07
+  60%  0.33 0.30 0.31 0.31 0.96 0.30 0.30 0.0320 0.0000   0.0345  0.0131   3560.71893  -451079.54718  53:58
+  65%  0.33 0.30 0.31 0.31 0.96 0.30 0.30 0.0319 0.0000   0.0345  0.0130   3534.21995  -451079.44800  57:49
+  70%  0.33 0.30 0.31 0.31 0.96 0.30 0.30 0.0315 0.0000   0.0345  0.0130   3529.70088  -451079.47961  1:01:40
+  75%  0.33 0.30 0.31 0.31 0.96 0.30 0.30 0.0311 0.0000   0.0345  0.0130   3548.17735  -451079.43580  1:05:32
+  80%  0.33 0.30 0.31 0.31 0.96 0.30 0.30 0.0311 0.0000   0.0345  0.0131   3570.11325  -451079.50144  1:09:23
+  85%  0.33 0.30 0.31 0.31 0.96 0.30 0.30 0.0307 0.0000   0.0345  0.0131   3527.29221  -451079.55268  1:13:14
+  90%  0.33 0.30 0.31 0.31 0.96 0.30 0.30 0.0305 0.0000   0.0345  0.0131   3518.09356  -451079.52304  1:17:05
+  95%  0.33 0.30 0.31 0.31 0.96 0.30 0.30 0.0305 0.0000   0.0345  0.0131   3514.24089  -451079.47797  1:20:41
+ 100%  0.33 0.30 0.31 0.31 0.96 0.30 0.30 0.0306 0.0000   0.0345  0.0130   3493.62908  -451079.37442  1:24:01
+
+1:24:01 spent in MCMC
 ```
 **Note:** After each round of step length optimization, BPP outputs a line with the optimized step length values. This line can be directly incorporated into your control file for improved performance:
 
 ```
-finetune = 1 Gage:7.705014 Gspr:0.001805 th1:0.001541 th2:0.005268 tau:0.000252 mix:0.016563
+finetune = 1 Gage:7.705789 Gspr:0.001802 th1:0.001520 th2:0.005312 tau:0.000253 mix:0.016159
 ```
 To improve convergence rate in subsequent runs, replace the existing `finetune` line in your control file with the updated line containing the adjusted values, and re-run BPP.
 
@@ -344,35 +331,35 @@ Species in order:
    6. Smic
 
 (A) Best trees in the sample (10 distinct trees in all)
-    37879  0.37879  0.37879 (((Adig, (Agra, (Amad, Arub))), Agre), Smic);
-    36816  0.36816  0.74694 (((Adig, Agre), (Agra, (Amad, Arub))), Smic);
-    13306  0.13306  0.88000 ((Adig, ((Agra, (Amad, Arub)), Agre)), Smic);
-     5683  0.05683  0.93683 (((Adig, ((Agra, Amad), Arub)), Agre), Smic);
-     3542  0.03542  0.97225 (((Adig, Agre), ((Agra, Amad), Arub)), Smic);
-     1337  0.01337  0.98562 ((Adig, (((Agra, Amad), Arub), Agre)), Smic);
-      647  0.00647  0.99209 (((Adig, ((Agra, Arub), Amad)), Agre), Smic);
-      613  0.00613  0.99822 (((Adig, Agre), ((Agra, Arub), Amad)), Smic);
-      177  0.00177  0.99999 ((Adig, (((Agra, Arub), Amad), Agre)), Smic);
+    37770  0.37770  0.37770 (((Adig, (Agra, (Amad, Arub))), Agre), Smic);
+    36264  0.36264  0.74033 (((Adig, Agre), (Agra, (Amad, Arub))), Smic);
+    14210  0.14210  0.88243 ((Adig, ((Agra, (Amad, Arub)), Agre)), Smic);
+     4671  0.04671  0.92914 (((Adig, ((Agra, Amad), Arub)), Agre), Smic);
+     3804  0.03804  0.96718 (((Adig, Agre), ((Agra, Amad), Arub)), Smic);
+     2052  0.02052  0.98770 ((Adig, (((Agra, Amad), Arub), Agre)), Smic);
+      556  0.00556  0.99326 (((Adig, ((Agra, Arub), Amad)), Agre), Smic);
+      525  0.00525  0.99851 (((Adig, Agre), ((Agra, Arub), Amad)), Smic);
+      148  0.00148  0.99999 ((Adig, (((Agra, Arub), Amad), Agre)), Smic);
         1  0.00001  1.00000 (((Adig, Agre), (Agra, (Amad, Smic))), Arub);
 
 (B) Best splits in the sample of trees (11 splits in all)
 100000 0.999990  010110
 100000 0.999990  111110
- 88001 0.880001  000110
- 44209 0.442086  110110
- 40972 0.409716  101000
- 14820 0.148199  011110
- 10562 0.105619  010100
-  1437 0.014370  010010
+ 88244 0.882431  000110
+ 42997 0.429966  110110
+ 40594 0.405936  101000
+ 16410 0.164098  011110
+ 10527 0.105269  010100
+  1229 0.012290  010010
      1 0.000010  111101
      1 0.000010  010101
      1 0.000010  000101
 
 (C) Majority-rule consensus tree
-((Adig, (Agra, (Amad, Arub) #0.880001) #0.999990, Agre) #0.999990, Smic);
+((Adig, (Agra, (Amad, Arub) #0.882431) #0.999990, Agre) #0.999990, Smic);
 
 (D) Best tree (or trees from the mastertree file) with support values
-(((Adig, (Agra, (Amad, Arub) #0.880001) #0.999990) #0.442086, Agre) #0.999990, Smic);   [P = 0.378786]
+(((Adig, (Agra, (Amad, Arub) #0.882431) #0.999990) #0.429966, Agre) #0.999990, Smic);   [P = 0.377696]
 ```
 
 The 'Species in order:' section will be useful for the Part (B).
@@ -385,8 +372,8 @@ The 'Species in order:' section will be useful for the Part (B).
 
 The two best trees differ on the placement of Agre and are illustrated below:
 ```
-    37879  0.37879  0.37879 (((Adig, (Agra, (Amad, Arub))), Agre), Smic);
-    36816  0.36816  0.74694 (((Adig, Agre), (Agra, (Amad, Arub))), Smic);
+    37770  0.37770  0.37770 (((Adig, (Agra, (Amad, Arub))), Agre), Smic);
+    36264  0.36264  0.74033 (((Adig, Agre), (Agra, (Amad, Arub))), Smic);
 ```
 ![](https://github.com/Pas-Kapli/phylogenomics/blob/main/figs/baobab-A01.png)
 
@@ -417,12 +404,12 @@ Back to the BPP output. There are three columns:
 | :-------: | :-------------------: | :---------------------: | :------------------------------: |
 |  100000   |       0.999990        |        010110           | Adig,Agre,Smic \| Agra,Amad,Arub |
 |  100000   |       0.999990        |        111110           | Smic \| Adig,Agra,Agre,Amad,Arub |
-|   88001   |       0.880001        |        000110           | Adig,Agra,Agre,Smic \| Amad,Arub |
-|   44209   |       0.442086        |        110110           | Agre,Smic \| Adig,Agra,Amad,Arub |
-|   40972   |       0.409716        |        101000           | Agra,Amad,Arub,Smic \| Adig,Agre |
-|   14820   |       0.148199        |        011110           | Adig,Smic \| Agra,Agre,Amad,Arub |
-|   10562   |       0.105619        |        010100           | Adig,Agre,Arub,Smic \| Agra,Amad |
-|    1437   |       0.014370        |        010010           | Adig,Agre,Amad,Smic \| Agra,Arub |
+|   88244   |       0.882431        |        000110           | Adig,Agra,Agre,Smic \| Amad,Arub |
+|   42997   |       0.429966        |        110110           | Agre,Smic \| Adig,Agra,Amad,Arub |
+|   40594   |       0.405936        |        101000           | Agra,Amad,Arub,Smic \| Adig,Agre |
+|   16410   |       0.164098        |        011110           | Adig,Smic \| Agra,Agre,Amad,Arub |
+|   10527   |       0.105269        |        010100           | Adig,Agre,Arub,Smic \| Agra,Amad |
+|    1229   |       0.012290        |        010010           | Adig,Agre,Amad,Smic \| Agra,Arub |
 |       1   |       0.000010        |        111101           | Adig,Agra,Agre,Amad,Smic \| Arub |
 |       1   |       0.000010        |        010101           | Adig,Agre,Arub \| Agra,Amad,Smic |
 |       1   |       0.000010        |        000101           | Adig,Agra,Agre,Arub \| Amad,Smic |
@@ -433,14 +420,14 @@ Back to the BPP output. There are three columns:
 
 ```
 (C) Majority-rule consensus tree
-((Adig, (Agra, (Amad, Arub) #0.880001) #0.999990, Agre) #0.999990, Smic);
+((Adig, (Agra, (Amad, Arub) #0.882431) #0.999990, Agre) #0.999990, Smic);
 ```
 
 **Part (D) shows the best tree from the MCMC sample file** in newick format and its posterior probability from Part A. This tree is bifurcating as it comes from the sample file, and has support values on each inner node. The support value represents the frequency of the split (Part B) defined by its parental node.
 
 ```
 (D) Best tree (or trees from the mastertree file) with support values
-(((Adig, (Agra, (Amad, Arub) #0.880001) #0.999990) #0.442086, Agre) #0.999990, Smic);   [P = 0.378786]
+(((Adig, (Agra, (Amad, Arub) #0.882431) #0.999990) #0.429966, Agre) #0.999990, Smic);   [P = 0.377696]
 ```
 
 ## Sample result files
