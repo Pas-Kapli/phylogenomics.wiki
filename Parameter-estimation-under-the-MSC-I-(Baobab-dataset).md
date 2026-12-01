@@ -126,13 +126,13 @@ Note that we have the new keyword `phiprior` in the control file, which is used 
 
 The syntax is
 ```
-betaprior = alpha beta
+phiprior = alpha beta
 ```
 where `alpha` and `beta` describe the Beta distribution $Beta(\alpha,\beta)$. Below are some examples of a Beta distribution, and an Inverse Gamma distribution which we used to assign a prior on taus and thetas.
 
 ![](https://github.com/Pas-Kapli/phylogenomics/blob/main/figs/plot-prior-beta-ig.png)
 
-We typically use `betaprior = 1 1` which is equivalent to a uniform distribution.
+We typically use `phiprior = 1 1` which is equivalent to a uniform distribution.
 
 ## Running BPP
 

@@ -150,6 +150,13 @@ For each A01 run, BPP will create the following files:
 
 where `JOBNAME` is the label provided in the `jobname` control file option.
 
+**Optional:** To make the second run, open a new terminal and connect to the server again (the first run keeps your first terminal busy until it finishes), then start BPP in the `r2` folder. The control file has `seed = -1`, so each run starts from a different random seed.
+
+```bash
+cd ~/DAY-3/BPP/A01/r2
+bpp --cfile baobab.A01.ctl
+```
+
 ### :zzz: Synchronization point: Make sure everybody reached this stage
 ***
 

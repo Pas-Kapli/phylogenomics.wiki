@@ -78,14 +78,14 @@ cat r2/baobab.A00.ctl
 You can open the file using any of the available editors, such as:
 ```bash
 # vi/vim editor
-vi baobab.A00.ctl
+vi r1/baobab.A00.ctl
 
 # emacs editor
-emacs baobab.A00.ctl
+emacs r1/baobab.A00.ctl
 
 # nano or pico editor
-nano baobab.A00.ctl
-pico baobab.A00.ctl
+nano r1/baobab.A00.ctl
+pico r1/baobab.A00.ctl
 ```
 **Note:** If you accidentally open the `vi` or `vim` editor and are unsure how to exit, press `ESC` a few times and then type `:q!` to quit without saving.
 
@@ -115,6 +115,13 @@ For each A00 run, BPP will create the following files:
 | `JOBNAME.pdf`                  | Tree visualization in PDF format                    |
 
 where `JOBNAME` is the label provided in the `jobname` control file option.
+
+**Optional:** To make the second run, open a new terminal and connect to the server again (the first run keeps your first terminal busy until it finishes), then start BPP in the `r2` folder. The control file has `seed = -1`, so each run starts from a different random seed.
+
+```bash
+cd ~/DAY-3/BPP/A00/r2
+bpp --cfile baobab.A00.ctl
+```
 
 ### :zzz: Synchronization point: Make sure everybody reached this stage :zzz:
 ***
@@ -586,14 +593,17 @@ bpp --keep-labels --summary baobab.A00.ctl
 Try completing 4 runs and analyze convergence. A helpful tool is [Tracer](https://github.com/beast-dev/tracer), but BPP provides some helpful summary statistics too. Here, we provide a python script ([scatter-params.py](https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/third-day/scripts/scatter-params.py)) to help plot posterior means and 95% CI for theta and tau parameters. If we are satisfied, we can use one MCMC analysis from BPP or combine them to report parameter estimates. The plotting script can be executed from the command line with
 
 ```bash
+# go to the folder that contains the two run folders (r1 and r2)
+cd ~/DAY-3/BPP/A00
+
 # download script
 wget https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/third-day/scripts/scatter-params.py
 
 # add execute permission
 chmod +x scatter-params.py
 
-# run script on your two mcmc files
-./scatter-params.py mcmc1.txt mcmc2.txt
+# run script on the mcmc files of your two runs
+./scatter-params.py r1/baobab.mcmc.txt r2/baobab.mcmc.txt
 ```
 
 **Note (running locally vs on AWS)**  
@@ -602,7 +612,7 @@ chmod +x scatter-params.py
 - **On your own computer:** if you are using (mini,ana)conda or a similar package manager and you get an error when running the above command, try calling the script explicitly with `python3`:
 
 ```bash
-python3 scatter-params.py mcmc1.txt mcmc2.txt
+python3 scatter-params.py r1/baobab.mcmc.txt r2/baobab.mcmc.txt
 
 # If missing packages are reported, you can install them with:
 # pip install pandas
@@ -611,7 +621,13 @@ python3 scatter-params.py mcmc1.txt mcmc2.txt
 You may need to install additional packages such as `pandas` and `matplotlib`, as shown in the example above.
 
 
-The script will produce scatter plots that visualise the posterior means and 95\% CI for parameters &tau; and &theta;
+The script saves the plot in a file called `posterior.pdf`, in the folder where you ran it. If you ran the script on AWS, that file is on the server, so you need to download it to your own computer to view it. For example, run the following command on your own computer (not on the server):
+
+```bash
+scp -i file.pem userX@IP:DAY-3/BPP/A00/posterior.pdf .
+```
+
+The file contains scatter plots that visualise the posterior means and 95\% CI for parameters &tau; and &theta;
 
 ![](https://github.com/Pas-Kapli/phylogenomics/blob/main/third-day/fig/posterior-short.png)
 
