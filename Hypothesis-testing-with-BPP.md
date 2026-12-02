@@ -226,27 +226,29 @@ $$ B_{36} = \log f(X \mid M_3) - \log f(X \mid M_6) $$
 
 **Exercise:** Below is a table with our completed larger runs with 16 points. You can download the completed `betaweights.csv` and try to calculate the marginal log-likelihood for each model, and then decide which model is the most probable. Compare also the marginal likelihoods with the ones produced from the smaller runs with 8 points.
 
+The first two columns of the table hold the BPP output of the 16 runs of each model: one folder per point, with the control file and the output file of that run, together with the completed `betaweights.csv`. The two archives of a model contain the same runs and differ only in size. The archives in the first column (147 to 234 MB each) also include the MCMC sample files of every run (`modelX.mcmc.txt` and `modelX.conditional_a1b1.txt`), while those in the second column (about 0.4 MB each) leave these files out. For this exercise the small archive, or just the `betaweights.csv` file in the third column, is all you need.
+
 <table>
 <tr>
-  <td>Model</td><td>Beta weights file</td>
+  <td><b>Model (with mcmc)</b></td><td><b>Model (without mcmc)</b></td><td><b>Beta weights file</b></td>
 </tr>
 <tr>
-  <td><a href="https://liveuclac-my.sharepoint.com/:u:/g/personal/ucbtlou_ucl_ac_uk/EUZXs0vyDYxDvzmSCNvPSEYB0mv-kVaL9tTPazhDxnRBvA?e=zvTUxH">model-1.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/output/bf-betaweights/model-1/betaweights.csv">betaweights.csv</a></td>
+  <td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/h-t/model-1-complete.tar.gz">model-1-complete.tar.gz</a></td><td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/h-t/model-1.tar.gz">model-1.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/output/bf-betaweights/model-1/betaweights.csv">betaweights.csv</a></td>
 </tr>
 <tr>
-  <td><a href="https://liveuclac-my.sharepoint.com/:u:/g/personal/ucbtlou_ucl_ac_uk/EVf8V9bm8Z5AjQjat8U_ipcBSc0IJ8Zn-BMx82qVgxzWuA?e=8NgDqX">model-2.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/output/bf-betaweights/model-2/betaweights.csv">betaweights.csv</a></td>
+  <td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/h-t/model-2-complete.tar.gz">model-2-complete.tar.gz</a></td><td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/h-t/model-2.tar.gz">model-2.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/output/bf-betaweights/model-2/betaweights.csv">betaweights.csv</a></td>
 </tr>
 <tr>
-  <td><a href="https://liveuclac-my.sharepoint.com/:u:/g/personal/ucbtlou_ucl_ac_uk/Ef3JbJVSTLlMsmMqCEbBH3cBnPyUhoNVgMlENBIHE7aX5A?e=AEMWYT">model-3.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/output/bf-betaweights/model-3/betaweights.csv">betaweights.csv</a></td>
+  <td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/h-t/model-3-complete.tar.gz">model-3-complete.tar.gz</a></td><td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/h-t/model-3.tar.gz">model-3.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/output/bf-betaweights/model-3/betaweights.csv">betaweights.csv</a></td>
 </tr>
 <tr>
-  <td><a href="https://liveuclac-my.sharepoint.com/:u:/g/personal/ucbtlou_ucl_ac_uk/EdbS7frmOXRPg8VPYX1vlGYBe54s8-2g4aHV-RpmsgVIxQ?e=EPBcrO">model-4.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/output/bf-betaweights/model-4/betaweights.csv">betaweights.csv</a></td>
+  <td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/h-t/model-4-complete.tar.gz">model-4-complete.tar.gz</a></td><td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/h-t/model-4.tar.gz">model-4.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/output/bf-betaweights/model-4/betaweights.csv">betaweights.csv</a></td>
 </tr>
 <tr>
-  <td><a href="https://liveuclac-my.sharepoint.com/:u:/g/personal/ucbtlou_ucl_ac_uk/EdbS7frmOXRPg8VPYX1vlGYBe54s8-2g4aHV-RpmsgVIxQ?e=EPBcrO">model-5.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/output/bf-betaweights/model-5/betaweights.csv">betaweights.csv</a></td>
+  <td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/h-t/model-5-complete.tar.gz">model-5-complete.tar.gz</a></td><td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/h-t/model-5.tar.gz">model-5.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/output/bf-betaweights/model-5/betaweights.csv">betaweights.csv</a></td>
 </tr>
 <tr>
-  <td><a href="https://liveuclac-my.sharepoint.com/:u:/g/personal/ucbtlou_ucl_ac_uk/EavsoYo8WE9LgT669XI3waIB1Z8xvIp4TgTfn1vPIYYjFw?e=AYpz0e">model-6.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/output/bf-betaweights/model-6/betaweights.csv">betaweights.csv</a></td>
+  <td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/h-t/model-6-complete.tar.gz">model-6-complete.tar.gz</a></td><td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/h-t/model-6.tar.gz">model-6.tar.gz</a></td><td><a href="https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/output/bf-betaweights/model-6/betaweights.csv">betaweights.csv</a></td>
 </tr>
 </table>
 
