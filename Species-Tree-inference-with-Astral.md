@@ -73,7 +73,7 @@ You can visualize the astral tree on your computer using e.g. seaview or figtree
 
 On the server you can visualise it with
 ```bash
-newick-tools --ascii baobap-astral.tre
+newick-tools --ascii --tree baobap-astral.tre
 ```
 
 ## Astral Output
