@@ -88,37 +88,43 @@ We will use the following control file for the inference (which already includes
 
        seqfile = ../../../baobab/baobab.phy
       Imapfile = ../../../baobab/baobab.map.txt
-       jobname = model3
+       jobname = baobab-msci
 
- speciesdelimitation = 0
+  speciesdelimitation = 0
          speciestree = 0
 
-#  speciesmodelprior = 1  # 0: uniform LH; 1:uniform rooted trees; 2: uniformSLH; 3: uniformSRooted
+   speciesmodelprior = 1  # 0: uniform LH; 1:uniform rooted trees; 2: uniformSLH; 3: uniformSRooted
 
   species&tree = 6  Adig Agra Agre Amad Arub Smic
-                    3    2    1    2    2    1
-                    (Smic, (Agre,(Adig,((z[&phi=0.200000,tau-parent=yes],Arub)y,(Agra,(Amad)z[&phi=0.800000,tau-parent=yes])e)d)c)b)a;
-         phase = 0 0 0 0 0 0
+                    3 2 1 2 2 1
+                  (Smic, (Agre,(Adig,((z[&phi=0.200000,tau-parent=yes],Arub)y,(Agra,(Amad)z[&phi=0.800000,tau-parent=yes])e)d)c)b)a;
+        phase = 0 0 0 0 0 0
                   
-        sedata = 1    # 0: no data (prior); 1:seq like
-         nloci = 100  # number of data sets in seqfile
+       usedata = 1            # 0: no data (prior); 1:seq like
+         nloci = 100          # number of data sets in seqfile
 
-     cleandata = 0    # remove sites with ambiguity data (1:yes, 0:no)?
+     cleandata = 0            # remove sites with ambiguity data (1:yes, 0:no)?
 
-    thetaprior = 2 0.01    # invgamma(a, b) for theta
-      tauprior = 3 0.07    # invgamma(a, b) for root tau
-      phiprior = 1 1       # Beta(a,b)
+    thetaprior = gamma 3 300  # gamma(a, b) for theta
+      tauprior = gamma 3 85   # gamma(a, b) for root tau & Dirichlet(a) for other tau's
+      phiprior = 1 1
 
-     locusrate = 0
-         clock = 1 
+      locusrate = 0
+      clock = 1 
+      # model = hky
+      # alphaprior = 2.4 4 4
 
-      finetune = 1
-         print = 1 0 0 0   # MCMC samples, locusrate, heredityscalars, Genetrees
+         finetune =  1        # 1: auto adjust step lengths 0: no fine tuning
+         print = 1 0 0 0      # MCMC samples, locusrate, heredityscalars, Genetrees
         burnin = 50000
       sampfreq = 2
        nsample = 50000
 
-    #  threads = 4 1 1
+     # longer run settings
+     #sampfreq = 5
+     # nsample = 100000
+
+      #threads = 4 1 1
 ```
 ## Priors
 
@@ -128,7 +134,7 @@ The syntax is
 ```
 phiprior = alpha beta
 ```
-where `alpha` and `beta` describe the Beta distribution $Beta(\alpha,\beta)$. Below are some examples of a Beta distribution, and an Inverse Gamma distribution which we used to assign a prior on taus and thetas.
+where `alpha` and `beta` describe the Beta distribution $Beta(\alpha,\beta)$. Below are some examples of a Beta distribution, and of a Gamma distribution, which we use to assign the priors on the thetas and on the root tau.
 
 ![](https://github.com/Pas-Kapli/phylogenomics/blob/main/figs/plot-prior-beta-ig.png)
 
@@ -163,6 +169,13 @@ bpp --no-pin --cfile baobab.A00.msci.ctl
 ```
 
 Typically, we need to make at least two runs in order to check for convergence. We will compare runs when they finish.
+
+**Optional:** To make the second run, open a new terminal and connect to the server again (the first run keeps your first terminal busy until it finishes), then start BPP in the `r2` folder. The control file has `seed = -1`, so each run starts from a different random seed.
+
+```bash
+cd ~/DAY-4/BPP/A00/r2
+bpp --cfile baobab.A00.msci.ctl
+```
 
 ### :zzz: Synchronization point: Make sure everybody reached this stage
 ***
@@ -218,7 +231,7 @@ Furthermore, it defines the parameter `phi_z : e -> z` ($\varphi_z$) as the prop
 The next part provides a description of the values printed on screen during the MCMC run. BPP prints many values on screen which we can cluster into three categories:
 
 * The first column is a progress indicator with the percentage of the completed MCMC run. Negative progress means we are still in the burn-in.
-* The next block of columns shows the acceptance proportions for each activated MCMC move. In our case we have seven active proposals.
+* The next block of columns shows the acceptance proportions for each activated MCMC move. In our case we have nine active proposals.
 * The remaining columns indicate information about the chain at that point in the run. Those are running means for three thetas and three taus, the phi parameter, the sum of gene tree log-densities, and the mean log-likelihood.
 
 Since finetune was set to 1, BPP optimizes step-length values during burn-in, such that acceptance proportions (Pjump) are around 30%.
@@ -670,14 +683,23 @@ bpp --keep-labels --summary baobab.A00.msci.ctl
 Try completing 2 runs and analyze convergence. A helpful tool is [Tracer](https://github.com/beast-dev/tracer), but BPP provides some helpful summary statistics too. Here, we provide a python script ([scatter-params.py](https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/scripts/scatter-params.py)) to help plot posteriors for theta and tau parameters. If we are satisfied, we can use one MCMC analysis from BPP or combine them to report parameter estimates. The plotting script can be executed from the command line with
 
 ```bash
+# go to the folder that contains the two run folders (r1 and r2)
+cd ~/DAY-4/BPP/A00
+
 # download script
 wget https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/scripts/scatter-params.py
 
 # add execute permissions
 chmod +x scatter-params.py
 
-# run script on your two mcmc files
-./scatter-params.py mcmc1.txt mcmc2.txt
+# run script on the mcmc files of your two runs
+./scatter-params.py r1/baobab-msci.mcmc.txt r2/baobab-msci.mcmc.txt
+```
+
+The script saves the plot in a file called `posterior.pdf`, in the folder where you ran it. If you ran the script on AWS, that file is on the server, so you need to download it to your own computer to view it. For example, run the following command on your own computer (not on the server):
+
+```bash
+scp -i file.pem userX@IP:DAY-4/BPP/A00/posterior.pdf .
 ```
 
 The script will produce three plots, one for thetas, one for taus and one for phis.
