@@ -8,6 +8,12 @@ The test assumes that any incongruence between the species tree and a gene tree 
 
 _figure from [Sousa and Hey, 2013](https://www.nature.com/articles/nrg3446)_
 
+<p align="center">
+  <img width="380" src="https://github.com/Pas-Kapli/phylogenomics/blob/main/figs/BABA-ancestral-polymorphism.png">
+</p>
+
+_BABA figure by [Tomas Flouri](http://github.com/xflouris)_
+
 ### Logic:
 Assuming A to be the ancestral and B to be the derived allele, there are three possible site patterns:
 1. `BBAA` which is congruent with the species tree and suggests that `A` changed into `B` in the ancestor of sp 1 & 2. 
