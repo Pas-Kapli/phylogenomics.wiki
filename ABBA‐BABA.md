@@ -69,6 +69,24 @@ The four names are given in the order sp 1, sp 2, sp 3, outgroup. The program pr
 
 Read the line whose tree matches the species tree you assume. In the backbone tree of Karimi et al. (2020), Amad and Agra are sister species, so this is the first line. There D is negative and its 95% interval does not include 0, which suggests gene flow between sp 3 (Arub) and sp 1 (Amad).
 
+### How the confidence interval is computed
+
+The interval is obtained with a two-stage bootstrap, which resamples first the loci and then the sites within each locus:
+
+1. **Resample loci.** Draw as many loci as the data have (here 100), with replacement. Some loci are drawn more than once and others not at all.
+2. **Resample sites.** For each drawn locus, draw as many sites as it has, with replacement from the sites of that locus.
+3. **Compute D.** Count the ABBA and BABA patterns in the resampled data and compute D.
+4. **Repeat.** Steps 1 to 3 are repeated many times (option `--bscount`, here 1000), which gives 1000 values of D.
+5. **Interval.** The values are sorted. The 95% interval runs from the value 2.5% of the way up the sorted list to the value 97.5% of the way up.
+
+If the interval does not include 0, D differs significantly from 0 at the 5% level. The level is set with the `--alpha` switch (default 0.05). For example, `--alpha 0.01` gives a 99% interval:
+
+```bash
+bpp-tools --dstat Amad,Agra,Arub,Adig --msa baobab.phy --map baobab.map.txt --bscount 1000 --seed 10 --alpha 0.01
+```
+
+**Note:** bpp-tools sums per-site scores computed from allele frequencies, which is why the counts are not whole numbers.
+
 #### Next: [Models of gene flow](Models-of-gene-flow)
 
 [Day 4](https://github.com/Pas-Kapli/phylogenomics/wiki/Fourth-Day) | [ABBA-BABA](https://github.com/Pas-Kapli/phylogenomics/wiki/ABBA%E2%80%90BABA) | [Models of gene flow](https://github.com/Pas-Kapli/phylogenomics/wiki/Models-of-gene-flow) | [Parameter Estimation under the MSC-I](https://github.com/Pas-Kapli/phylogenomics/wiki/Parameter-estimation-under-the-MSC-I-(Baobab-dataset)) | [Hypothesis testing](https://github.com/Pas-Kapli/phylogenomics/wiki/Hypothesis-testing-with-BPP) | [Parallelization and checkpointing](https://github.com/Pas-Kapli/phylogenomics/wiki/Parallelization-and-checkpointing) | [Contact](https://github.com/Pas-Kapli/phylogenomics/wiki/Contact-questions-support)
