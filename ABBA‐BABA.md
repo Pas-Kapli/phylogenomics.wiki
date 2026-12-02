@@ -54,6 +54,21 @@ cd ~/DAY-4/baobab
 bpp-tools --dstat Amad,Agra,Arub,Adig --msa baobab.phy --map baobab.map.txt --bscount 1000 --seed 10
 ```
 
+The four names are given in the order sp 1, sp 2, sp 3, outgroup. The program prints one line for each of the six ways of arranging the first three species, always with the last name (here Adig) as the outgroup:
+
+```
+    D         f(abba)        f(baba)              95% CI                      tree
+=============================================================================================
+ -0.329319     132.250000     262.125000     (-0.522623,-0.089866) (((Amad,Agra),Arub),Adig);
+ -0.383450     132.250000     296.750000     (-0.573995,-0.153646) (((Amad,Arub),Agra),Adig);
+  0.329319     262.125000     132.250000       (0.091061,0.522659) (((Agra,Amad),Arub),Adig);
+ -0.061955     262.125000     296.750000      (-0.329352,0.185107) (((Agra,Arub),Amad),Adig);
+  0.383450     296.750000     132.250000       (0.156477,0.575008) (((Arub,Amad),Agra),Adig);
+  0.061955     296.750000     262.125000      (-0.184534,0.329624) (((Arub,Agra),Amad),Adig);
+```
+
+Read the line whose tree matches the species tree you assume. In the backbone tree of Karimi et al. (2020), Amad and Agra are sister species, so this is the first line. There D is negative and its 95% interval does not include 0, which suggests gene flow between sp 3 (Arub) and sp 1 (Amad).
+
 #### Next: [Models of gene flow](Models-of-gene-flow)
 
 [Day 4](https://github.com/Pas-Kapli/phylogenomics/wiki/Fourth-Day) | [ABBA-BABA](https://github.com/Pas-Kapli/phylogenomics/wiki/ABBA%E2%80%90BABA) | [Models of gene flow](https://github.com/Pas-Kapli/phylogenomics/wiki/Models-of-gene-flow) | [Parameter Estimation under the MSC-I](https://github.com/Pas-Kapli/phylogenomics/wiki/Parameter-estimation-under-the-MSC-I-(Baobab-dataset)) | [Hypothesis testing](https://github.com/Pas-Kapli/phylogenomics/wiki/Hypothesis-testing-with-BPP) | [Parallelization and checkpointing](https://github.com/Pas-Kapli/phylogenomics/wiki/Parallelization-and-checkpointing) | [Contact](https://github.com/Pas-Kapli/phylogenomics/wiki/Contact-questions-support)
