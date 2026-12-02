@@ -71,6 +71,11 @@ astral -i baobap-mltrees.txt -o baobap-astral.tre -a baobab.Astral.map.txt 2> ba
 ```
 You can visualize the astral tree on your computer using e.g. seaview or figtree
 
+On the server you can visualise it with
+```bash
+newick-tools --ascii baobap-astral.tre
+```
+
 ## Astral Output
 
 ### Newick tree
