@@ -351,12 +351,12 @@ Below is a table of completed long runs for the six models. You can use those to
 
 <table>
 <tr><td><b>Model</b></td></tr>
-<tr><td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/bf/model1-large.tar.bz2">model1-large.tar.gz</a></td></tr>
-<tr><td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/bf/model2-large.tar.bz2">model2-large.tar.gz</a></td></tr>
-<tr><td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/bf/model3-large.tar.bz2">model3-large.tar.gz</a></td></tr>
-<tr><td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/bf/model4-large.tar.bz2">model4-large.tar.gz</a></td></tr>
-<tr><td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/bf/model5-large.tar.bz2">model5-large.tar.gz</a></td></tr>
-<tr><td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/bf/model6-large.tar.bz2">model6-large.tar.gz</a></td></tr>
+<tr><td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/bf/model1-large.tar.bz2">model1-large.tar.bz2</a></td></tr>
+<tr><td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/bf/model2-large.tar.bz2">model2-large.tar.bz2</a></td></tr>
+<tr><td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/bf/model3-large.tar.bz2">model3-large.tar.bz2</a></td></tr>
+<tr><td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/bf/model4-large.tar.bz2">model4-large.tar.bz2</a></td></tr>
+<tr><td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/bf/model5-large.tar.bz2">model5-large.tar.bz2</a></td></tr>
+<tr><td><a href="https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/bf/model6-large.tar.bz2">model6-large.tar.bz2</a></td></tr>
 </table>
 
 **Exercise:** Compare models 2 and 3 against model 1. Use the MCMC files from the above table and the [savage-dickey.py](https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/scripts/savage-dickey.py) script.
