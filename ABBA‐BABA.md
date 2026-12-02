@@ -10,7 +10,7 @@ _figure from [Sousa and Hey, 2013](https://www.nature.com/articles/nrg3446)_
 
 ### Logic:
 Assuming A to be the ancestral and B to be the derived allele, there are three possible site patterns:
-1. `BBAA` which is congruent with the species tree and suggests that `A` changed into `B` in the ancestor or sp 1 & 2. 
+1. `BBAA` which is congruent with the species tree and suggests that `A` changed into `B` in the ancestor of sp 1 & 2. 
 2. `ABBA` which is incongruent with the species tree and  can be the result of either ILS or gene flow among sp 3 & 2. 
 3. `BABA` which is incongruent with the species tree and  can be the result of either ILS or gene flow among sp 3 & 1. 
 
@@ -53,3 +53,7 @@ rm baobab.tar.gz
 cd ~/DAY-4/baobab
 bpp-tools --dstat Amad,Agra,Arub,Adig --msa baobab.phy --map baobab.map.txt --bscount 1000 --seed 10
 ```
+
+#### Next: [Models of gene flow](Models-of-gene-flow)
+
+[Day 4](https://github.com/Pas-Kapli/phylogenomics/wiki/Fourth-Day) | [ABBA-BABA](https://github.com/Pas-Kapli/phylogenomics/wiki/ABBA%E2%80%90BABA) | [Models of gene flow](https://github.com/Pas-Kapli/phylogenomics/wiki/Models-of-gene-flow) | [Parameter Estimation under the MSC-I](https://github.com/Pas-Kapli/phylogenomics/wiki/Parameter-estimation-under-the-MSC-I-(Baobab-dataset)) | [Hypothesis testing](https://github.com/Pas-Kapli/phylogenomics/wiki/Hypothesis-testing-with-BPP) | [Parallelization and checkpointing](https://github.com/Pas-Kapli/phylogenomics/wiki/Parallelization-and-checkpointing) | [Contact](https://github.com/Pas-Kapli/phylogenomics/wiki/Contact-questions-support)

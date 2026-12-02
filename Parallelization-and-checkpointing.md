@@ -31,7 +31,7 @@ The `lscpu` program is available on most GNU/Linux and MacOS distributions and c
 #### Example 1 - Lenovo ThinkSystem SR850 with four Intel Xeon Gold 6154 CPUs.
 
 ```bash
-lscpu | egrep 'NUMA|Thread\Core'
+lscpu | egrep 'NUMA|Thread|Core'
 ```
 We observe the following output:
 ```
@@ -87,3 +87,5 @@ checkpoint = X      # Creates a single checkpoint after the X-th MCMC sample (in
 checkpoint = X Y    # Creates additional checkpoints every Y steps
 ```
 #### Next: [Contact, questions, support](Contact-questions-support)
+
+[Day 4](https://github.com/Pas-Kapli/phylogenomics/wiki/Fourth-Day) | [ABBA-BABA](https://github.com/Pas-Kapli/phylogenomics/wiki/ABBA%E2%80%90BABA) | [Models of gene flow](https://github.com/Pas-Kapli/phylogenomics/wiki/Models-of-gene-flow) | [Parameter Estimation under the MSC-I](https://github.com/Pas-Kapli/phylogenomics/wiki/Parameter-estimation-under-the-MSC-I-(Baobab-dataset)) | [Hypothesis testing](https://github.com/Pas-Kapli/phylogenomics/wiki/Hypothesis-testing-with-BPP) | [Parallelization and checkpointing](https://github.com/Pas-Kapli/phylogenomics/wiki/Parallelization-and-checkpointing) | [Contact](https://github.com/Pas-Kapli/phylogenomics/wiki/Contact-questions-support)

@@ -1,4 +1,4 @@
-BPP implements two models of gene flow, the **mutlispecies coalescent with introgression (MSC-I)** (see [Flouri et al. 2020](https://doi.org/10.1093/molbev/msz296)) and the **multispecies coalescent with migration (MSC-M)** model (see [Flouri et al. 2023](https://doi.org/10.1073/pnas.2310708120)).
+BPP implements two models of gene flow, the **multispecies coalescent with introgression (MSC-I)** (see [Flouri et al. 2020](https://doi.org/10.1093/molbev/msz296)) and the **multispecies coalescent with migration (MSC-M)** model (see [Flouri et al. 2023](https://doi.org/10.1073/pnas.2310708120)).
 
 ## Multispecies coalescent with introgression (MSC-I) model
 
@@ -114,7 +114,7 @@ BPP implements two flavours of the MSC-M model:
 1. A basic MSC-M model with gamma priors on migration rates
 2. A model of variable migration rates among loci.
 
-We use the same control file as for the A00 MSC model. A binary species tree is specified in the newick format, using labels for internal nodes, and those labels are used later in the control file to identify source and target populations involved in migration. We specify migrations on the species tree using the keyword `migration` and the optional keyword `migprior`. 
+We use the same control file as for the A00 MSC model. A binary species tree is specified in the newick format, using labels for internal nodes, and those labels are used later in the control file to identify source and target populations involved in migration. We specify migrations on the species tree using the keywords `migration` and `wprior`. 
 
 ### Basic MSC-M model and gamma priors on migration rates
 
@@ -151,7 +151,7 @@ the priors are $\varpi_{AC} \sim G(2,0.5)$ with the prior mean 4 and $\varpi_{SC
 
 ### Model of variable migration rates among loci
 
-In this model, the migration rate $\varpi_i$ at each locus $i$ varies according to a gamma distribution $\varpi_i \sim G(\alpha_\varpi,\alpha_\varpi / \overline{\varpi})$, with shape parameter $\alpha_\varpi$ while the mean rate $\overline{\varpi}$ is assigned the gamma prior $G(\alpha,\beta)$. Here $\alpha_\varpi$ is a parameter that characterize the variation of $\varpi_i$ among loci, with a small $\alpha_\varpi$ (say 0.5 or 1) meaning highly variable rates among loci and a large $\alpha_\varpi$ meaning nearly constant migration rates among loci (with $\alpha_\varpi = \inf$ meaning that all loci have the same rate).
+In this model, the migration rate $\varpi_i$ at each locus $i$ varies according to a gamma distribution $\varpi_i \sim G(\alpha_\varpi,\alpha_\varpi / \overline{\varpi})$, with shape parameter $\alpha_\varpi$ while the mean rate $\overline{\varpi}$ is assigned the gamma prior $G(\alpha,\beta)$. Here $\alpha_\varpi$ is a parameter that characterize the variation of $\varpi_i$ among loci, with a small $\alpha_\varpi$ (say 0.5 or 1) meaning highly variable rates among loci and a large $\alpha_\varpi$ meaning nearly constant migration rates among loci (with $\alpha_\varpi = \infty$ meaning that all loci have the same rate).
 
 ```
    wprior = 2 1
@@ -162,7 +162,9 @@ migration = 2
 
 In the above example, $\varpi_{SC}$ is applied to all loci with the default prior $G(2,1)$, but $\varpi_{AC}$ varies among loci according to the shape parameter $\alpha_\varpi = 5$, and the mean rate for all loci $\overline{\varpi}_{AC}$ is assigned the gamma prior $G(2,0.5)$.
 
-#### Next: [Demo 3: Parameter estimation under the MSC-I (Baobab dataset)](Parameter-estimation-under-the-MSC-I-(Baobab-dataset))
+#### Next: [Demo: Parameter estimation under the MSC-I (Baobab dataset)](Parameter-estimation-under-the-MSC-I-(Baobab-dataset))
+
+[Day 4](https://github.com/Pas-Kapli/phylogenomics/wiki/Fourth-Day) | [ABBA-BABA](https://github.com/Pas-Kapli/phylogenomics/wiki/ABBA%E2%80%90BABA) | [Models of gene flow](https://github.com/Pas-Kapli/phylogenomics/wiki/Models-of-gene-flow) | [Parameter Estimation under the MSC-I](https://github.com/Pas-Kapli/phylogenomics/wiki/Parameter-estimation-under-the-MSC-I-(Baobab-dataset)) | [Hypothesis testing](https://github.com/Pas-Kapli/phylogenomics/wiki/Hypothesis-testing-with-BPP) | [Parallelization and checkpointing](https://github.com/Pas-Kapli/phylogenomics/wiki/Parallelization-and-checkpointing) | [Contact](https://github.com/Pas-Kapli/phylogenomics/wiki/Contact-questions-support)
 
 ## References
 

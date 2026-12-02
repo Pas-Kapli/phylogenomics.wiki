@@ -1,6 +1,6 @@
 ## Background
 
-In **model selection** we want to choose between two models $M_1$ and $M_0$ on the basis of observed data $X$. The parameters of each model are represented by vectors $\theta_1$ and $\theta_2$. We assess the two models using the **Bayes Factor**, i.e. the **ratio of marginal likelihood values** for the two models:
+In **model selection** we want to choose between two models $M_1$ and $M_0$ on the basis of observed data $X$. The parameters of each model are represented by vectors $\theta_1$ and $\theta_0$. We assess the two models using the **Bayes Factor**, i.e. the **ratio of marginal likelihood values** for the two models:
 
 $$ B_{10} = \frac{f(X\ |\ M_1)}{f(X\ |\ M_0)} $$
 
@@ -16,7 +16,7 @@ $$ P(M_k\ |\ X) = \frac{P(X\ |\ M_k)P(M_k)}{P(X)} $$
 
 where $P(X) = \sum_j P(X\ |\ M_j)P(M_j)$ is the total probability of the data considering all possible models.  **End of note**)
 
-For $B_{10}>1$ we have evidence in favor of $M_1$, while $B_{10}<1$ means evidence in favor of $M_0$. We typically operate on log-scale, and we consider the test is significant when $|\log B_{10}| > 4.6$ (i.e., $|B_{10}| > 100$). Below is a table from Kass and Raftery, 1995 
+For $B_{10}>1$ we have evidence in favor of $M_1$, while $B_{10}<1$ means evidence in favor of $M_0$. We typically operate on log-scale, and we consider the test is significant when $|\log B_{10}| > 4.6$ (i.e., $B_{10} > 100$ or $B_{10} < 0.01$). Below is a table from Kass and Raftery, 1995 
 
 | $2\log_e(B_{10})$ |  $B_{10}$ |      Evidence against $M_0$        |
 | ----------------- | :-------: | :--------------------------------: |
@@ -54,36 +54,22 @@ Here, we will compare the following six models:
     <td>1</td><td>The backbone species tree from Karimi et al. (2020)</td><td><a href="https://github.com/Pas-Kapli/phylogenomics/blob/main/fourth-day/adansonia/bayes-factors/model1.ctl">model1.ctl</a></td>
   </tr>
   <tr>
-    <td>2</td><td>Episodic introgression from <i>A. digitata</i> into <i>A. grandidieri</i></td></td><td><a href="https://github.com/Pas-Kapli/phylogenomics/blob/main/fourth-day/adansonia/bayes-factors/model2.ctl">model2.ctl</a></td>
+    <td>2</td><td>Episodic introgression from <i>A. digitata</i> into <i>A. grandidieri</i></td><td><a href="https://github.com/Pas-Kapli/phylogenomics/blob/main/fourth-day/adansonia/bayes-factors/model2.ctl">model2.ctl</a></td>
   </tr>
   <tr>
-    <td>3</td><td>Episodic introgression from <i>A. rubrostipa</i> into <i>A. madagascariensis</i></td></td><td><a href="https://github.com/Pas-Kapli/phylogenomics/blob/main/fourth-day/adansonia/bayes-factors/model3.ctl">model3.ctl</a></td>
+    <td>3</td><td>Episodic introgression from <i>A. rubrostipa</i> into <i>A. madagascariensis</i></td><td><a href="https://github.com/Pas-Kapli/phylogenomics/blob/main/fourth-day/adansonia/bayes-factors/model3.ctl">model3.ctl</a></td>
   </tr>
   <tr>
-    <td>4</td><td>Two episodic introgression events</td></td><td><a href="https://github.com/Pas-Kapli/phylogenomics/blob/main/fourth-day/adansonia/bayes-factors/model4.ctl">model4.ctl</a></td>
+    <td>4</td><td>Two episodic introgression events</td><td><a href="https://github.com/Pas-Kapli/phylogenomics/blob/main/fourth-day/adansonia/bayes-factors/model4.ctl">model4.ctl</a></td>
   </tr>
   <tr>
-    <td>5</td><td>Species tree we inferred on Day 3</td></td><td><a href="https://github.com/Pas-Kapli/phylogenomics/blob/main/fourth-day/adansonia/bayes-factors/model5.ctl">model5.ctl</a></td>
+    <td>5</td><td>Species tree we inferred on Day 3</td><td><a href="https://github.com/Pas-Kapli/phylogenomics/blob/main/fourth-day/adansonia/bayes-factors/model5.ctl">model5.ctl</a></td>
   </tr>
   <tr>
-    <td>6</td><td>An alternative hybridisation hypothesis</td></td><td><a href="https://github.com/Pas-Kapli/phylogenomics/blob/main/fourth-day/adansonia/bayes-factors/model6.ctl">model6.ctl</a></td>
+    <td>6</td><td>An alternative hybridisation hypothesis</td><td><a href="https://github.com/Pas-Kapli/phylogenomics/blob/main/fourth-day/adansonia/bayes-factors/model6.ctl">model6.ctl</a></td>
   </tr>
 </table>
 
-Download the six control files to your folder:
-
-```bash
-# you can download each file separately using wget
-wget https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/adansonia/bayes-factors/model1.ctl
-wget https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/adansonia/bayes-factors/model2.ctl
-wget https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/adansonia/bayes-factors/model3.ctl
-wget https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/adansonia/bayes-factors/model4.ctl
-wget https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/adansonia/bayes-factors/model5.ctl
-wget https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/adansonia/bayes-factors/model6.ctl
-
-# *OR* download all of them using one command (for loop)
-for i in {1..6}; do wget https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/adansonia/bayes-factors/model${i}.ctl; done
-```
 For each model we will generate the necessary folder structure and the control files for each of the $n=8$ points. The control files for each model are identical except one line that specifies the beta value for the power posterior. 
 To run our analyses, we will use the following folder structure:
 
@@ -150,7 +136,7 @@ mkdir -p DAY-4/BPP/bf/model{1..6}/{1..8}
 cd ~/DAY-4/BPP/bf
 for i in {1..6}; do cd model$i; wget https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/adansonia/bayes-factors/model${i}.ctl; cd ../; done
 
-# create control files with differnet beta values
+# create control files with different beta values
 cd ~/DAY-4/BPP/bf
 for i in {1..6}; do cd model$i; bpp --bfdriver model${i}.ctl --points 8; cd ../; done
 
@@ -184,7 +170,7 @@ you can also obtain the value by grepping the output file with BFbeta, once your
 grep BFbeta modelX.txt
 ```
 
-you can copy value L into the correspodning line in `betaweights.csv`. Make sure the value in the *beta* column matches the BPP output.
+you can copy value L into the corresponding line in `betaweights.csv`. Make sure the value in the *beta* column matches the BPP output.
 
 As we might not be able to finish all runs in time during the tutorial, the below table contains the output files of the 48 runs:
 
@@ -222,7 +208,7 @@ Create a table of marginal log-likelihoods for the six models:
 
 and we should be able to calculate log-scale Bayes factors by subtracting marginal log-likelihoods. For example, to compare model 3 and 6:
 
-$$ B_{36} = \log f(X \mid M_3) - \log f(X \mid M_6) $$
+$$ \log B_{36} = \log f(X \mid M_3) - \log f(X \mid M_6) $$
 
 **Exercise:** Below is a table with our completed larger runs with 16 points. You can download the completed `betaweights.csv` and try to calculate the marginal log-likelihood for each model, and then decide which model is the most probable. Compare also the marginal likelihoods with the ones produced from the smaller runs with 8 points.
 
@@ -284,11 +270,11 @@ These models are nested, since $M_0$ is a special case of $M_1$ with a fixed par
 
 Let $(\phi^{(1)},\phi^{(2)},\ldots,\phi^{(N)})$ be an MCMC sample from the **posterior distribution** $\pi(\phi\ |\ X)$ under model $M_1$. These are the $\phi$ values (introgression probability) sampled during the MCMC, with the values for other parameters ignored.
 
-To approximate the Bayes factor, we define a *null region* or region of null effects,around $\phi_0$, for example:
+To approximate the Bayes factor, we define a *null region* or region of null effects, around $\phi_0$, for example:
 
  $$ ø := \\{ \phi\ :\ |\phi - \phi_0| < \varepsilon\\} $$
 
-The null region is a small part of the parameter space for $M_1$ that represents $M_0$, i.e. represnts value of $\phi$ that are "effectively zero" within a small tolerance $\varepsilon$.
+The null region is a small part of the parameter space for $M_1$ that represents $M_0$, i.e. represents values of $\phi$ that are "effectively zero" within a small tolerance $\varepsilon$.
 
 The Bayes factor in favor of $M_1$ over $M_0$ is then approximated by:
 
@@ -374,4 +360,6 @@ chmod +x savage-dickey.py
 ```
 **Do we accept model 2? How about model 3? To test for model 3 use the command `head MCMCFILE` to find the name of the column containing the `phi` column name**
 
-#### Next: [Parellelization and checkpointing](Parallelization-and-checkpointing)
+#### Next: [Parallelization and checkpointing](Parallelization-and-checkpointing)
+
+[Day 4](https://github.com/Pas-Kapli/phylogenomics/wiki/Fourth-Day) | [ABBA-BABA](https://github.com/Pas-Kapli/phylogenomics/wiki/ABBA%E2%80%90BABA) | [Models of gene flow](https://github.com/Pas-Kapli/phylogenomics/wiki/Models-of-gene-flow) | [Parameter Estimation under the MSC-I](https://github.com/Pas-Kapli/phylogenomics/wiki/Parameter-estimation-under-the-MSC-I-(Baobab-dataset)) | [Hypothesis testing](https://github.com/Pas-Kapli/phylogenomics/wiki/Hypothesis-testing-with-BPP) | [Parallelization and checkpointing](https://github.com/Pas-Kapli/phylogenomics/wiki/Parallelization-and-checkpointing) | [Contact](https://github.com/Pas-Kapli/phylogenomics/wiki/Contact-questions-support)
