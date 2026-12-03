@@ -361,6 +361,8 @@ chmod +x savage-dickey.py
 ```
 **Do we accept model 2? How about model 3? To test for model 3 use the command `head MCMCFILE` to find the name of the column containing the `phi` column name**
 
+Results as figures (prior and posterior of $\phi$, with the null region enlarged): [Model 2 against model 1](https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/figs/savage-dickey-model2.png) | [Model 3 against model 1](https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/figs/savage-dickey-model3.png)
+
 #### Next: [Parallelization and checkpointing](Parallelization-and-checkpointing)
 
 [Day 4](https://github.com/Pas-Kapli/phylogenomics/wiki/Fourth-Day) | [ABBA-BABA](https://github.com/Pas-Kapli/phylogenomics/wiki/ABBA%E2%80%90BABA) | [Models of gene flow](https://github.com/Pas-Kapli/phylogenomics/wiki/Models-of-gene-flow) | [Parameter Estimation under the MSC-I](https://github.com/Pas-Kapli/phylogenomics/wiki/Parameter-estimation-under-the-MSC-I-(Baobab-dataset)) | [Hypothesis testing](https://github.com/Pas-Kapli/phylogenomics/wiki/Hypothesis-testing-with-BPP) | [Parallelization and checkpointing](https://github.com/Pas-Kapli/phylogenomics/wiki/Parallelization-and-checkpointing) | [Contact](https://github.com/Pas-Kapli/phylogenomics/wiki/Contact-questions-support)
