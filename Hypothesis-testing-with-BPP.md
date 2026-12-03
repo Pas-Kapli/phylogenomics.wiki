@@ -350,7 +350,7 @@ Below is a table of completed long runs for the six models. You can use those to
 
 **Exercise:** Compare models 2 and 3 against model 1. Use the MCMC files from the above table and the [savage-dickey.py](https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/scripts/savage-dickey.py) script.
 
-Below is an example for comparing model 2 against model 1.
+Below is an example for comparing model 3 against model 1.
 ```bash
 mkdir -p ~/DAY-4/SD
 cd ~/DAY-4/SD
@@ -359,9 +359,9 @@ tar xvjf model3-large.tar.bz2
 cd model3-large
 wget https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/scripts/savage-dickey.py
 chmod +x savage-dickey.py
-./savage-dickey.py 0.01 "phi:14<-10:x<-w" 1 1 model3-large.mcmc.txt
+./savage-dickey.py 0.01 "phi:14<-11:z<-y" 1 1 model3-large.mcmc.txt
 ```
-**Do we accept model 2? How about model 3? To test for model 3 use the command `head MCMCFILE` to find the name of the column containing the `phi` column name**
+**Do we accept model 3? To test for model 2 use the command `head MCMCFILE` to find the name of the column containing the `phi` column name**
 
 Results as figures (prior and posterior of $\phi$, with the null region enlarged): [Model 2 against model 1](https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/figs/savage-dickey-model2.png) | [Model 3 against model 1](https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/figs/savage-dickey-model3.png)
 
