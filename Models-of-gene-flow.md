@@ -2,15 +2,15 @@ BPP implements two models of gene flow, the **multispecies coalescent with intro
 
 ## Multispecies coalescent with introgression (MSC-I) model
 
-The MSC-I model allows episodic (one-off) introgression between species or populations. At the moment only the A00 analysis is available. In other words, the user has to specify the number of introgression events, their direction, and the populations involved. The program will then estimate the parameters in the MSC-I model using MCMC. We are working on implementing MCMC moves that change the MSC-I model.
+The MSC-I model allows **episodic (one-off) introgression** between species or populations. At the moment only the **A00 analysis** is available. In other words, the user has to specify the number of introgression events, their direction, and the populations involved. The program will then estimate the parameters in the MSC-I model using MCMC. We are working on implementing MCMC moves that change the MSC-I model.
 The four types of MSC-I models that are implemented are illustrated in the figure below.
 
 ![](https://github.com/Pas-Kapli/phylogenomics/blob/main/figs/msci-models-0.png)
 
-* In model (a), two parental species *SH* and *TH* merge to form a hybrid species *H*, at time *&tau;<sub>H</sub>*
+* In model (a), two parental species *SH* and *TH* merge to form a **hybrid species** *H*, at time *&tau;<sub>H</sub>*
 * In model (b), there is introgression from species *RSA* to species *THC* at time &tau;<sub>H</sub> = &tau;<sub>S</sub>, with introgression probability &phi;.
 * In (c), species *RSA* and *RTB* come into contact to form hybrid species *H* at time &tau;<sub>S</sub>=&tau;<sub>H</sub>=&tau;<sub>T</sub>, which evolves into species *C*, while the two parent species become *A* and *B*.
-* In (d), bidirectional introgression occurs between species *RXA* and *RYB* at time &tau;<sub>X</sub> = &tau;<sub>Y</sub>, with introgression probabilities &phi;<sub>X</sub> and &phi;<sub>Y</sub>.
+* In (d), **bidirectional introgression** occurs between species *RXA* and *RYB* at time &tau;<sub>X</sub> = &tau;<sub>Y</sub>, with introgression probabilities &phi;<sub>X</sub> and &phi;<sub>Y</sub>.
 
 The MSC-I model involves three types of parameters: the **species divergence or hybridization times** (&tau;s), the **population size** parameters (&theta;s), and the **introgression probabilities** (&phi;s).
 
@@ -20,10 +20,10 @@ The following illustration shows an example of an MSC-I model with one embedded 
 
 ### Specifying an MSC-I model
 
-Even with a single introgression event, constructing an extended newick format for the MSC-I model can be tedious. BPP provides a simple tool for specifying the introgression events on a binary species tree using source and target branches, and prints out the extended newick notation for the MSC-I model.
+Even with a single introgression event, constructing an **extended newick format** for the MSC-I model can be tedious. BPP provides a simple tool for specifying the introgression events on a binary species tree using source and target branches, and prints out the extended newick notation for the MSC-I model.
 The command operates by reading a text file that defines the model's specifications, including:
 
-* A binary rooted species tree with labels on its internal nodes.
+* A binary rooted species tree with **labels on its internal nodes**.
 * A list of introgression events specified on the tree's edges.
 * Details regarding the presence of tau parameters at the source introgression node to differentiate among models.
 
@@ -73,7 +73,7 @@ Model C: ((H[&phi=0.400000,tau-parent=no],A)S, (B,(C)H[&phi=0.600000,tau-parent=
 Model D: ((A,Y[&phi=0.200000])X, (B,X[&phi=0.100000])Y)R;
 ```
 
-If we remove the (necessary) annotation of hybrid nodes, we can get a simpler newick format which you might see some patterns of how the introgressions are represented:
+If we remove the (necessary) **annotation of hybrid nodes**, we can get a simpler newick format which you might see some patterns of how the introgressions are represented:
 ```
 Model A: ((H,A)S, (B,(C)H)T)R;
 Model B: ((H,A)S, (B,(C)H)T)R;
@@ -84,7 +84,7 @@ Model D: ((A,Y)X, (B,X)Y)R;
 ### Alternative way to specify MSCI models (example)
 ![](https://github.com/Pas-Kapli/phylogenomics/blob/main/figs/tree-msci-binary.png)
 
-The idea is to re-write the MSC-I model as a "binary tree" so that each edge in the MSC-I model appears once in its binary form. Nodes corresponding to hybridization or introgression events are end-points for two edges and thus appear twice in the binary tree: once as a binary node, and once as an unary node.
+The idea is to re-write the MSC-I model as a "binary tree" so that each edge in the MSC-I model appears once in its binary form. Nodes corresponding to hybridization or introgression events are end-points for two edges and thus **appear twice in the binary tree**: once as a **binary node**, and once as an **unary node**.
 The newick notation of the "binary tree" corresponds to the MSC-I model.
 We need to use attributes like `tau-parent=X` to define the MSC-I model.
 
@@ -100,11 +100,11 @@ We use the same control file as for the A00 MSC analyses with the following two 
 
 1. We specify the MSC-I model instead of a binary tree for the `species&tree` tag.
 
-2. We introduce a new keyword `phiprior = a b` which specifies a Beta(a,b) prior for the introgression probability parameter.
+2. We introduce a new keyword `phiprior = a b` which specifies a **Beta(a,b) prior** for the introgression probability parameter.
 
 ## Multispecies coalescent with migration (MSC-M) model
 
-In contrast to the MSC-I model, the MSC-M model (or isolation-with-migration model) allows for continuous migration between populations or species. The following figure illustrates the differences between the MSC-I and the MSC-M model in terms of model specification, parameters and the embedded gene trees.
+In contrast to the MSC-I model, the MSC-M model (or isolation-with-migration model) allows for **continuous migration** between populations or species. The following figure illustrates the differences between the MSC-I and the MSC-M model in terms of model specification, parameters and the embedded gene trees.
 
 ![](https://github.com/Pas-Kapli/phylogenomics/blob/main/figs/msci-mscm.png)
 
@@ -114,7 +114,7 @@ BPP implements two flavours of the MSC-M model:
 1. A basic MSC-M model with gamma priors on migration rates
 2. A model of variable migration rates among loci.
 
-We use the same control file as for the A00 MSC model. A binary species tree is specified in the newick format, using labels for internal nodes, and those labels are used later in the control file to identify source and target populations involved in migration. We specify migrations on the species tree using the keywords `migration` and `wprior`. 
+We use the same control file as for the A00 MSC model. A binary species tree is specified in the newick format, using labels for internal nodes, and those labels are used later in the control file to identify **source and target populations** involved in migration. We specify migrations on the species tree using the keywords `migration` and `wprior`. 
 
 ### Basic MSC-M model and gamma priors on migration rates
 
@@ -130,15 +130,15 @@ migration = 2
 wprior = 2 1
 ```
 
-The `species&tree` specifies the binary species tree. Here *S* is the *AB* common ancestor, *T* is the *CD* common ancestor, while *R* is the *ABCD* ancestor. Not all internal nodes need to be labeled but those involved in migration have to be.
+The `species&tree` specifies the binary species tree. Here *S* is the *AB* common ancestor, *T* is the *CD* common ancestor, while *R* is the *ABCD* ancestor. Not all internal nodes need to be labeled but **those involved in migration have to be**.
 The `migration` line specifies 2 migration events, from the source population $A$ to the target population $C$, and from $S$ to $C$, with migration rates $\varpi_{AC}$ and $\varpi_{SC}$.
 
-Here migration rate $\varpi_{AC}=m_{AC}/\mu$ is the mutation-scaled migration rate where $\mu$ is the mutation rate per generation. In BPP versions 4.7 and earlier, we used the population migration rate $M_{AC}=m_{AC}N_C$, which
+Here migration rate $\varpi_{AC}=m_{AC}/\mu$ is the **mutation-scaled migration rate** where $\mu$ is the **mutation rate per generation**. In BPP versions 4.7 and earlier, we used the **population migration rate** $M_{AC}=m_{AC}N_C$, which
 is the expected number of immigrants in population $C$ that are from population $A$ per generation under the real-world view with time running forward, where $m_{AC}$ is the proportion of immigrants in population $C$ that are from population $A$.
 
-The keyword `wprior` specifies a default gamma prior for all migration rates. Here, both $\varpi_{AC}$ and $\varpi_{SC}$ are assigned the gamma prior $G(2,1)$, with prior mean 2/1=2.
+The keyword `wprior` specifies a **default gamma prior** for all migration rates. Here, both $\varpi_{AC}$ and $\varpi_{SC}$ are assigned the gamma prior $G(2,1)$, with prior mean 2/1=2.
 
-Another possibility is to specify a gamma prior for each migration rate when the migration event is identified using the source and target populations, and this specification takes precedence. For example, if we specify
+Another possibility is to specify a gamma prior for each migration rate when the migration event is identified using the source and target populations, and this specification **takes precedence**. For example, if we specify
 
 ```
 wprior = 2 1
