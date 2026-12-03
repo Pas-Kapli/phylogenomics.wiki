@@ -8,13 +8,15 @@ The test assumes that any incongruence between the species tree and a gene tree 
 
 _figure from [Sousa and Hey, 2013](https://www.nature.com/articles/nrg3446)_
 
+Both panels show the same species tree in blue: species 1 and 2 are sisters, 3 is their relative, and 4 is the outgroup. The black line is the gene tree at one site, and the star is a mutation from the ancestral allele A to the derived allele B. In both panels the tips read A, B, B, A, so species 2 and 3 share the derived allele although they are not sisters. On the left this happens by chance: going back in time, the lineage of species 2 fails to join the lineage of species 1 in their common ancestor and joins the lineage of species 3 first. That is incomplete lineage sorting. On the right it happens because a piece of DNA moved from species 3 into species 2, which is gene flow. From a single site we cannot tell the two apart. The trick is that chance is symmetric: with incomplete lineage sorting alone, species 3 is just as likely to group with species 1, giving the pattern BABA, as with species 2, giving ABBA. Gene flow is not symmetric: it adds extra sites of one kind only. So we count both patterns across all loci and compare them. D is the difference of the two counts divided by their sum. If D is about zero, chance alone explains the data. If there are clearly more ABBA sites, there was gene flow between 3 and 2, and if there are more BABA sites, between 3 and 1.
+
 <p align="center">
   <img width="380" src="https://github.com/Pas-Kapli/phylogenomics/blob/main/figs/BABA-ancestral-polymorphism.png">
 </p>
 
 _BABA figure by [Tomas Flouri](http://github.com/xflouris)_
 
-### Logic:
+### In summary...
 Assuming A to be the ancestral and B to be the derived allele, there are three possible site patterns:
 1. `BBAA` which is congruent with the species tree and suggests that `A` changed into `B` in the ancestor of sp 1 & 2. 
 2. `ABBA` which is incongruent with the species tree and  can be the result of either ILS or gene flow among sp 3 & 2. 
