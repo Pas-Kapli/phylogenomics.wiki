@@ -16,7 +16,7 @@ $$ P(M_k\ |\ X) = \frac{f(X\ |\ M_k)P(M_k)}{P(X)} $$
 
 where $P(M_k)$ is the prior probability of model $M_k$ and $P(X) = \sum_j f(X\ |\ M_j)P(M_j)$ is the total probability of the data over all models under consideration. For two models this gives $\frac{P(M_1\ |\ X)}{P(M_0\ |\ X)} = B_{10} \times \frac{P(M_1)}{P(M_0)}$, so with equal prior probabilities $P(M_1\ |\ X) = \frac{B_{10}}{1+B_{10}}$; for example, $B_{10} = 100$ corresponds to a posterior probability of 0.99 for $M_1$. **End of note**)
 
-For $B_{10}>1$ we have evidence in favor of $M_1$, while $B_{10}<1$ means evidence in favor of $M_0$. We typically operate on log-scale, and we consider the test is significant when $|\log B_{10}| > 4.6$ (i.e., $B_{10} > 100$ or $B_{10} < 0.01$). Below is the scale of Jeffreys (1961), whose categories are half-units of $\log_{10}(B_{10})$.
+For $B_{10}>1$ we have evidence in favor of $M_1$, while $B_{10}<1$ means evidence in favor of $M_0$. We typically operate on log-scale, and we consider the test is significant when $|\log B_{10}| > 4.6$ (i.e., $B_{10} > 100$ or $B_{10} < 0.01$). Below is the **scale of Jeffreys (1961)**, whose categories are half-units of $\log_{10}(B_{10})$.
 
 | $\log_{10}(B_{10})$ | $\log_e(B_{10})$ |  $B_{10}$ |      Evidence against $M_0$        |
 | ------------------- | :--------------: | :-------: | :--------------------------------: |
@@ -26,15 +26,15 @@ For $B_{10}>1$ we have evidence in favor of $M_1$, while $B_{10}<1$ means eviden
 | 1.5 to 2            | 3.45 to 4.6      | 32 to 100 | very strong                        |
 | >2                  | >4.6             | >100      | decisive                           |
 
-To approximate the marginal likelihood, we will use the path-sampling or thermodynamic integration approach, which requires us to generate a series of so-called power posteriors, defined as
+To approximate the marginal likelihood, we will use the **path-sampling** or **thermodynamic integration** approach, which requires us to generate a series of so-called **power posteriors**, defined as
 
 $$ f_\beta(\theta\ |\ X) \propto f(X\ |\ \theta)^\beta f(\theta), \quad \beta \in [0,1] $$
 
-which becomes the prior if $\beta = 0$ or the posterior if $\beta=1$, so that different values of $\beta$ form a path from the prior to the posterior. The rationale is that varying $\beta$ smoothly interpolates between the prior and posterior, allowing us to connect the two distributions. The logarithm of the marginal likelihood $f(X) = \int_\theta f(\theta)f(X\ |\ \theta)d\theta,$ is then given by
+which becomes the prior if $\beta = 0$ or the posterior if $\beta=1$, so that different values of $\beta$ form a **path from the prior to the posterior**. The rationale is that varying $\beta$ smoothly interpolates between the prior and posterior, allowing us to connect the two distributions. The logarithm of the marginal likelihood $f(X) = \int_\theta f(\theta)f(X\ |\ \theta)d\theta,$ is then given by
 
 $$ \log f(X\ |\ M) = \int_0^1 {\cal E}_\beta \\{ \log f(X\ |\ \theta) \\} d\beta $$
 
-We use Gaussian quadrature to approximate the integral over $\beta$, using $n=8$ integration points in the Gauss-Legendre rule. The $\beta$ values are given as $\beta_i = \frac{1}{2}(x_i + 1)$, for $i=1,\ldots,n$, where $x_i$, with $-1 < x_i < 1$, are the standard Gauss-Legendre points. For each $\beta_i$, we run an MCMC algorithm to generate a sample from the power posterior distribution, and then calculate the average of $\log f(X | \theta)$ over the MCMC sample as an approximation to the expectation ${\cal E}_{\beta_i}\\{ \log f(X\ |\ \theta)\\}$. The integral is then approximated by
+We use **Gaussian quadrature** to approximate the integral over $\beta$, using $n=8$ **integration points** in the **Gauss-Legendre rule**. The $\beta$ values are given as $\beta_i = \frac{1}{2}(x_i + 1)$, for $i=1,\ldots,n$, where $x_i$, with $-1 < x_i < 1$, are the standard Gauss-Legendre points. **For each $\beta_i$, we run an MCMC algorithm** to generate a sample from the power posterior distribution, and then calculate the average of $\log f(X | \theta)$ over the MCMC sample as an approximation to the expectation ${\cal E}_{\beta_i}\\{ \log f(X\ |\ \theta)\\}$. The integral is then approximated by
 
 $$ \log f(X\ |\ M) \approx \frac{1}{2} \sum_{i=1}^n w_i \times {\cal E}_{\beta_i} \\{\log f(X\ |\ \theta)\\} $$
 
