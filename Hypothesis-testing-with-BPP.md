@@ -8,13 +8,13 @@ where
 
 $$ f(X\ |\ M) = \int_\theta f(X\ |\ \theta, M) f(\theta\ |\ M)d\theta $$
 
-is the marginal likelihood for model $M$, i.e. the probability of the data under the model, averaged over the parameter values allowed by the prior.
+is the **marginal likelihood** for model $M$, i.e. the probability of the data under the model, **averaged over the parameter values allowed by the prior**.
 
 (**Start of note:** If you want to consider the probability of a model given the data, you could use Bayes' theorem:
 
-$$ P(M_k\ |\ X) = \frac{P(X\ |\ M_k)P(M_k)}{P(X)} $$
+$$ P(M_k\ |\ X) = \frac{f(X\ |\ M_k)P(M_k)}{P(X)} $$
 
-where $P(X) = \sum_j P(X\ |\ M_j)P(M_j)$ is the total probability of the data considering all possible models.  **End of note**)
+where $P(M_k)$ is the prior probability of model $M_k$ and $P(X) = \sum_j f(X\ |\ M_j)P(M_j)$ is the total probability of the data over all models under consideration. For two models this gives $\frac{P(M_1\ |\ X)}{P(M_0\ |\ X)} = B_{10} \times \frac{P(M_1)}{P(M_0)}$, so with equal prior probabilities $P(M_1\ |\ X) = \frac{B_{10}}{1+B_{10}}$; for example, $B_{10} = 100$ corresponds to a posterior probability of 0.99 for $M_1$. **End of note**)
 
 For $B_{10}>1$ we have evidence in favor of $M_1$, while $B_{10}<1$ means evidence in favor of $M_0$. We typically operate on log-scale, and we consider the test is significant when $|\log B_{10}| > 4.6$ (i.e., $B_{10} > 100$ or $B_{10} < 0.01$). Below is the scale of Jeffreys (1961), whose categories are half-units of $\log_{10}(B_{10})$.
 
