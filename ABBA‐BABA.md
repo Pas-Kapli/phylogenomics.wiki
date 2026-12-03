@@ -58,6 +58,11 @@ rm baobab.tar.gz
 
 ```
 
+We will test for gene flow between Arub and Amad. This is the introgression of model 3, one of the models that we will compare later today in [Hypothesis testing](Hypothesis-testing-with-BPP):
+
+<p align="center">
+  <img width="420" src="https://github.com/Pas-Kapli/phylogenomics/blob/main/figs/adansonia-model3.png">
+</p>
 
 ```bash
 cd ~/DAY-4/baobab
@@ -96,6 +101,12 @@ bpp-tools --dstat Amad,Agra,Arub,Adig --msa baobab.phy --map baobab.map.txt --bs
 ```
 
 **Note:** bpp-tools sums per-site scores computed from allele frequencies, which is why the counts are not whole numbers.
+
+**Exercise:** Now test for gene flow between Adig and Agra, the introgression of model 2 shown below. Adig is now the possible source (sp 3), so another species must take its place as the outgroup. Does the 95% interval of D include 0?
+
+<p align="center">
+  <img width="420" src="https://github.com/Pas-Kapli/phylogenomics/blob/main/figs/adansonia-model2.png">
+</p>
 
 #### Next: [Models of gene flow](Models-of-gene-flow)
 
