@@ -354,12 +354,12 @@ Below is an example for comparing model 2 against model 1.
 ```bash
 mkdir -p ~/DAY-4/SD
 cd ~/DAY-4/SD
-wget https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/bf/model2-large.tar.bz2
-tar xvjf model2-large.tar.bz2
-cd model2-large
+wget https://www.homepages.ucl.ac.uk/~ucbtlou/fourth-day/bf/model3-large.tar.bz2
+tar xvjf model3-large.tar.bz2
+cd model3-large
 wget https://raw.githubusercontent.com/Pas-Kapli/phylogenomics/main/fourth-day/scripts/savage-dickey.py
 chmod +x savage-dickey.py
-./savage-dickey.py 0.01 "phi:14<-10:x<-w" 1 1 model2-large.mcmc.txt
+./savage-dickey.py 0.01 "phi:14<-10:x<-w" 1 1 model3-large.mcmc.txt
 ```
 **Do we accept model 2? How about model 3? To test for model 3 use the command `head MCMCFILE` to find the name of the column containing the `phi` column name**
 
