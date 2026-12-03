@@ -28,6 +28,8 @@ Under just ILS the ABBA and BABA patterns should be equal while deviations from 
 
 $$ D = \frac{{ABBA - BABA}}{{ABBA + BABA}} $$
 
+We will compute D with [bpp-tools](http://github.com/xflouris/bpp-tools/). For every arrangement of the three species it reports D together with the ABBA and BABA counts and a confidence interval, so that we can see all the details behind each value.
+
 ### Interpretation of results:
 
 * `D = 0` suggests there is no gene flow 
