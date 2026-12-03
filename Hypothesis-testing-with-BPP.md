@@ -8,7 +8,7 @@ where
 
 $$ f(X\ |\ M) = \int_\theta f(X\ |\ \theta, M) f(\theta\ |\ M)d\theta $$
 
-is the marginal likelihood for model $M$. It is a likelihood function that has been integrated over the parameter space, i.e. the probability of generating the observed sample for all possible parameter values. You may think of it as the probability of the model (but it's not).
+is the marginal likelihood for model $M$, i.e. the probability of the data under the model, averaged over the parameter values allowed by the prior.
 
 (**Start of note:** If you want to consider the probability of a model given the data, you could use Bayes' theorem:
 
@@ -16,29 +16,30 @@ $$ P(M_k\ |\ X) = \frac{P(X\ |\ M_k)P(M_k)}{P(X)} $$
 
 where $P(X) = \sum_j P(X\ |\ M_j)P(M_j)$ is the total probability of the data considering all possible models.  **End of note**)
 
-For $B_{10}>1$ we have evidence in favor of $M_1$, while $B_{10}<1$ means evidence in favor of $M_0$. We typically operate on log-scale, and we consider the test is significant when $|\log B_{10}| > 4.6$ (i.e., $B_{10} > 100$ or $B_{10} < 0.01$). Below is a table from Kass and Raftery, 1995 
+For $B_{10}>1$ we have evidence in favor of $M_1$, while $B_{10}<1$ means evidence in favor of $M_0$. We typically operate on log-scale, and we consider the test is significant when $|\log B_{10}| > 4.6$ (i.e., $B_{10} > 100$ or $B_{10} < 0.01$). Below is the scale of Jeffreys (1961), whose categories are half-units of $\log_{10}(B_{10})$.
 
-| $2\log_e(B_{10})$ |  $B_{10}$ |      Evidence against $M_0$        |
-| ----------------- | :-------: | :--------------------------------: |
-| 0 to 2            | 1 to 3    | not worth more than a bare mention |
-| 2 to 6            | 3 to 20   | positive                           |
-| 6 to 10           | 20 to 150 | strong                             |
-| >10               | >150      | very strong                        |
+| $\log_{10}(B_{10})$ | $\log_e(B_{10})$ |  $B_{10}$ |      Evidence against $M_0$        |
+| ------------------- | :--------------: | :-------: | :--------------------------------: |
+| 0 to 0.5            | 0 to 1.15        | 1 to 3.2  | not worth more than a bare mention |
+| 0.5 to 1            | 1.15 to 2.3      | 3.2 to 10 | substantial                        |
+| 1 to 1.5            | 2.3 to 3.45      | 10 to 32  | strong                             |
+| 1.5 to 2            | 3.45 to 4.6      | 32 to 100 | very strong                        |
+| >2                  | >4.6             | >100      | decisive                           |
 
 To approximate the marginal likelihood, we will use the path-sampling or thermodynamic integration approach, which requires us to generate a series of so-called power posteriors, defined as
 
-$$ f(\theta\ |\ X) \propto f(X\ |\ \theta)^\beta f(\theta), \quad \beta \in [0,1] $$
+$$ f_\beta(\theta\ |\ X) \propto f(X\ |\ \theta)^\beta f(\theta), \quad \beta \in [0,1] $$
 
 which becomes the prior if $\beta = 0$ or the posterior if $\beta=1$, so that different values of $\beta$ form a path from the prior to the posterior. The rationale is that varying $\beta$ smoothly interpolates between the prior and posterior, allowing us to connect the two distributions. The logarithm of the marginal likelihood $f(X) = \int_\theta f(\theta)f(X\ |\ \theta)d\theta,$ is then given by
 
 $$ \log f(X\ |\ M) = \int_0^1 {\cal E}_\beta \\{ \log f(X\ |\ \theta) \\} d\beta $$
 
-We use Gaussian quadrature to approximate the integral over $\beta$, using $n=8$ integration points in the Gauss-Legendre rule. The $\beta$ values are given as $\beta_i = \frac{1}{2}(x_i + 1)$, for $i=1,\ldots,n$, where $x_i$, with $-1 < x_i < 1$, are the standard Gauss-Legendre points. For each $\beta_i$, we run an MCMC algorithm to generate a sample from the power posterior distribution, and then calculate the average of $\log f(X | \theta)$ over the MCMC sample as an approximation to the expectation ${\cal E}_{\beta_k}\\{ \log f(X\ |\ \theta)\\}$. The integral is then approximated by
+We use Gaussian quadrature to approximate the integral over $\beta$, using $n=8$ integration points in the Gauss-Legendre rule. The $\beta$ values are given as $\beta_i = \frac{1}{2}(x_i + 1)$, for $i=1,\ldots,n$, where $x_i$, with $-1 < x_i < 1$, are the standard Gauss-Legendre points. For each $\beta_i$, we run an MCMC algorithm to generate a sample from the power posterior distribution, and then calculate the average of $\log f(X | \theta)$ over the MCMC sample as an approximation to the expectation ${\cal E}_{\beta_i}\\{ \log f(X\ |\ \theta)\\}$. The integral is then approximated by
 
 $$ \log f(X\ |\ M) \approx \frac{1}{2} \sum_{i=1}^n w_i \times {\cal E}_{\beta_i} \\{\log f(X\ |\ \theta)\\} $$
 
 Determining the number of steps required can be challenging, but we can repeat the analysis with increasing numbers of steps to check the stability of the marginal lnL estimate.
-We will use 8 steps here to expedite the process, but we will also examine some results with 32 steps to assess the impact of the number of steps on marginal lnL estimates and model selection outcomes.
+We will use 8 steps here to expedite the process, but we will also examine some results with 16 steps to assess the impact of the number of steps on marginal lnL estimates and model selection outcomes.
 
 ## Practical
 
